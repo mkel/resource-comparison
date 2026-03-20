@@ -4,11 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a reproducible research project estimating and comparing resource use (energy, CO2e, freshwater) of human activities — LLM conversations, image/video generation, social media use, and driving. The goal is a fully traceable, uncertainty-quantified analysis with durable input files and a Jupyter notebook that generates all outputs programmatically.
-
-## Work Plan
-
-Follow the 18-step plan in `doc/work_plan.md`. Execution priority: **traceability > methodological consistency > source quality > uncertainty handling > polish**.
+This is a reproducible research project estimating and comparing resource use (energy, CO2e, freshwater) of 12 defined activities — LLM conversations, image/video generation, social media use, gaming, streaming, driving, and physical-world comparators (hamburger, coffee). The goal is a fully traceable, uncertainty-quantified analysis with durable input files and a Jupyter notebook that generates all outputs programmatically.
 
 ## Core Deliverables
 
@@ -37,7 +33,22 @@ One report:
 
 ## Spec Documents
 
-- `doc/00_task.md` — task definition and the 8 activities
+- `doc/00_task.md` — task definition
 - `doc/01_scope_and_assumptions.md` — inclusion/exclusion rules
 - `doc/02_evidence_and_deliverables.md` — citation and reproducibility requirements
 - `doc/03_output_schema.md` — CSV column schemas and notebook structure
+- `doc/04_source_collection_plan.md` — best-available sources for each major topic area (output of Step 4)
+
+## Website
+
+A web frontend is planned. Specs are in `website/doc/` (architecture, requirements, tech stack). The site will visualize the final results from the notebook.
+
+## Developer guidelines
+
+- Never use console.log(), always use a proper logger.
+- Handle and log errors.
+- Use strict types. Avoid using `any`.
+- Use ESLint + Prettier.
+- All code must be unit tested. Test error scenarios, too.
+- Keep the code clean and DRY.
+- Extract common code into reusable functions or components instead.
