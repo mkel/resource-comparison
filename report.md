@@ -1,4 +1,4 @@
-# Resource Use Comparison: LLM Conversations, Image/Video Generation, Social Media, and Driving
+# Resource Use Comparison: LLM Conversations, Image/Video Generation, Social Media, Driving, Streaming, Food, and Gaming
 
 **Date:** 2026-03-20
 **Status:** Final — generated from `analysis.ipynb` outputs
@@ -9,11 +9,11 @@
 
 ## Objective
 
-Estimate and compare three resource metrics — energy (Wh), CO₂e (g), and freshwater consumption (L) — for eight human activities spanning AI, social media, and transportation. All estimates carry explicit low/central/high ranges and confidence levels.
+Estimate and compare three resource metrics — energy (Wh), CO₂e (g), and freshwater consumption (L) — for twelve human activities spanning AI, social media, transportation, video streaming, food/beverage, and gaming. All estimates carry explicit low/central/high ranges and confidence levels.
 
 ---
 
-## The Eight Activities
+## The Twelve Activities
 
 | ID | Label | Functional Unit |
 |----|-------|-----------------|
@@ -25,6 +25,10 @@ Estimate and compare three resource metrics — energy (Wh), CO₂e (g), and fre
 | `social_upload_video_5s_720p_1y` | Social media video upload + 1-year storage/delivery | 1 clip, 1 year |
 | `social_feed_10min` | Social media feed scrolling | 10 minutes |
 | `gasoline_car_5km` | Gasoline car trip | 5 km |
+| `netflix_movie_2h_wifi_50in_led` | Netflix 2-hour movie, WiFi + 50″ LED TV | 1 movie (2 h) |
+| `hamburger_100g_beef_patty` | Hamburger with 100 g beef patty (no cheese) | 1 hamburger |
+| `coffee_1l_black` | 1 litre of black drip coffee | 1 litre brewed |
+| `ps5_multiplayer_2h_wifi_50in_led` | PS5 online multiplayer gaming, WiFi + 50″ LED TV | 1 session (2 h) |
 
 ---
 
@@ -36,12 +40,14 @@ All estimates include:
 - Direct device power consumption
 - Backend compute (inference, transcoding, storage, CDN delivery)
 - Data-centre overhead via PUE (central 1.15)
-- Network transmission energy (WiFi/mobile 50/50 mix; central 0.0325 kWh/GB)
+- Network transmission energy (WiFi/mobile 50/50 mix for social; WiFi only for streaming/gaming; central 0.015 kWh/GB)
 - For social media: recommendation engine and ad-tech overhead (1.5× multiplier, central)
 - For LLMs: amortised training share (~1% of inference energy — negligible)
 - For car: well-to-wheel (fuel upstream extraction, refining, transport + combustion)
+- For food/beverage: full supply-chain (cultivation, processing, roasting, transport, packaging) plus cooking energy; freshwater from agricultural blue-water consumption
+- For streaming/gaming: TV display power, home router marginal, platform CDN/backend
 
-Excluded (by design): device manufacturing, corporate overhead, fuel retail infrastructure.
+Excluded (by design): device manufacturing, corporate overhead, fuel retail infrastructure, food waste after serving.
 
 ### Metrics
 
@@ -73,6 +79,10 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 | Upload video 5 s (1 yr) | 0.6 | **1.6** | 5.9 | medium |
 | Feed scroll 10 min | 1.2 | **4.9** | 59.3 | low |
 | Gasoline car 5 km | 841 | **996** | 1227 | high |
+| Netflix movie 2 h | 60 | **138** | 646 | medium |
+| Hamburger 100 g patty | 2,127 | **6,157** | 8,200 | medium |
+| Coffee 1 L black | 422 | **756** | 1,566 | medium |
+| PS5 gaming 2 h | 115 | **209** | 430 | medium |
 
 ### Energy (Wh)
 
@@ -85,7 +95,11 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 | Upload image 2K (1 yr) | 0.07 | **0.17** | 0.54 | medium |
 | Upload video 5 s (1 yr) | 1.6 | **3.5** | 10.7 | medium |
 | Feed scroll 10 min | 3.2 | **11.0** | 107.8 | low |
-| Gasoline car 5 km | 3321 | **3922** | 4819 | high |
+| Gasoline car 5 km | 3,321 | **3,922** | 4,819 | high |
+| Netflix movie 2 h | 164 | **310** | 1,175 | medium |
+| Hamburger 100 g patty | 975 | **1,303** | 1,769 | low |
+| Coffee 1 L black | 754 | **1,163** | 1,787 | low |
+| PS5 gaming 2 h | 313 | **469** | 781 | medium |
 
 ### Freshwater (L)
 
@@ -99,6 +113,10 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 | Upload video 5 s (1 yr) | 0.002 | **0.008** | 0.038 | low |
 | Feed scroll 10 min | 0.004 | **0.025** | 0.384 | low |
 | Gasoline car 5 km | 1.05 | **1.76** | 2.48 | medium |
+| Netflix movie 2 h | 0.21 | **0.70** | 4.19 | low |
+| Hamburger 100 g patty | 46.7 | **62.4** | 77.9 | medium |
+| Coffee 1 L black | 3.6 | **9.5** | 16.1 | medium |
+| PS5 gaming 2 h | 0.40 | **1.06** | 2.79 | low |
 
 ---
 
@@ -134,7 +152,23 @@ A 10-minute social media session is estimated at 11 Wh and 4.9 g CO₂e. The com
 
 ### Gasoline Car Trip, 5 km (996 g CO₂e central)
 
-The car trip dominates all other activities by 1–2 orders of magnitude: 996 g CO₂e and 3922 Wh (primary fuel energy) for 5 km. This is well-characterised (confidence: high), drawing on JRC WTW v5 emission factors and WLTP real-world fuel consumption data. The 1.5× low-to-high span is tight by comparison with the digital activities. Even the lowest estimate (841 g CO₂e) is 14× higher than the highest estimate for any digital activity except video generation at its extreme upper bound.
+The car trip dominates digital activities by 1–2 orders of magnitude: 996 g CO₂e and 3922 Wh (primary fuel energy) for 5 km. This is well-characterised (confidence: high), drawing on JRC WTW v5 emission factors and WLTP real-world fuel consumption data. The 1.5× low-to-high span is tight by comparison with most activities.
+
+### Netflix Movie, 2 h (138 g CO₂e central)
+
+A 2-hour movie streamed at 1080p uses approximately 310 Wh and 138 g CO₂e. The display is the dominant component (~200 Wh, 65% of total), with network transmission (~90 Wh, 29%) and Netflix backend delivery (~10 Wh, 3%) as secondary contributions. The high scenario (4K at 14 GB, 1175 Wh, 646 g CO₂e) is driven entirely by the network energy for the much larger 4K data volume — which alone exceeds the TV power at high network energy intensity. Confidence is medium: TV power is well-characterised; Netflix backend energy is an order-of-magnitude estimate from ESG disclosures.
+
+### Hamburger, 100 g Beef Patty (6,157 g CO₂e central)
+
+A single hamburger dominates all other activities except the car trip. The central estimate is 6,157 g CO₂e (6.2 kg CO₂e), driven almost entirely by beef production: Poore & Nemecek 2018 gives a median of 60 kg CO₂e per kg of retail beef, yielding 6,000 g CO₂e for the 100 g patty alone. The bun, vegetables, condiments, and cooking add less than 3% to the total. The 4× low-to-high span (2,127–8,200 g CO₂e) reflects genuine global variation in beef production efficiency; the Poore & Nemecek dataset spans 9–105 kg CO₂e/kg across individual producers. The freshwater footprint (~62 L blue water central) is also very large, dominated by irrigation of feed crops. This activity places food production clearly in the same order of magnitude as driving.
+
+### Coffee, 1 L Black Drip (756 g CO₂e central)
+
+One litre of black filter coffee emits approximately 756 g CO₂e. Coffee cultivation and processing account for ~720 g CO₂e (95% of the total); brewing energy contributes only ~36 g CO₂e. The wide range across studies (8–20 kg CO₂e/kg roasted coffee) produces a 3.7× span (422–1,566 g CO₂e) in the total estimate. Freshwater consumption is ~9.5 L central (8.4 L from coffee cultivation, 1.1 L brewing water), with variation driven by whether coffee is grown under irrigation (high blue water) or rain-fed (minimal blue water). Energy demand (~1,163 Wh central) is largely embedded in the upstream supply chain, not in brewing.
+
+### PS5 Online Multiplayer Gaming, 2 h (209 g CO₂e central)
+
+A 2-hour PS5 multiplayer session uses approximately 469 Wh and 209 g CO₂e. The dominant components are the console (~240 Wh, 51%) and the display (~200 Wh, 43%). Online game network data is very small (~0.2 GB for 2h) compared to video streaming, so network energy is negligible (<1%). Game server backend infrastructure contributes ~16 Wh (3%) and is the most poorly constrained component. The 2.5× span (115–430 g CO₂e) reflects uncertainty in PS5 power draw across game types and display power. This activity is comparable in CO₂e to watching the same 2-hour Netflix movie, but the energy split is different: gaming is dominated by console + display, while streaming is dominated by display + network.
 
 ---
 
@@ -143,22 +177,36 @@ The car trip dominates all other activities by 1–2 orders of magnitude: 996 g 
 ### Scale ordering (CO₂e, central estimates)
 
 ```
+Hamburger 100 g      ████████████████████████████████████████████████████████  6,157 g
 Gasoline car 5 km    ████████████████████████████████████████  996 g
-Video gen 5 s        ████                                       45 g
-LLM flagship 10 msg  ██                                         21 g
-Feed scroll 10 min   ▌                                           5 g
-Image gen 2K         ▎                                           2.6 g
-Upload video 1 yr    ▎                                           1.6 g
-LLM light 10 msg     ▏                                           1.3 g
-Upload image 1 yr    ·                                           0.08 g
+Coffee 1 L           ██████████████████████████████  756 g
+PS5 gaming 2 h       ████████  209 g
+Netflix movie 2 h    █████  138 g
+Video gen 5 s        ██  45 g
+LLM flagship 10 msg  █  21 g
+Feed scroll 10 min   ▌  5 g
+Image gen 2K         ▎  2.6 g
+Upload video 1 yr    ▎  1.6 g
+LLM light 10 msg     ▏  1.3 g
+Upload image 1 yr    ·  0.08 g
 ```
 
-The gasoline car dwarfs all digital activities. A single 5 km car trip emits more CO₂e than approximately:
-- 770 light LLM conversations
-- 47 flagship LLM conversations
-- 383 AI-generated 2K images
-- 22 AI-generated 5 s videos (at central estimate)
-- 200 ten-minute social media sessions
+Food activities and driving dominate all digital activities by 1–3 orders of magnitude in CO₂e. A single hamburger emits more CO₂e than approximately:
+- 4,700 light LLM conversations
+- 290 flagship LLM conversations
+- 2,370 AI-generated 2K images
+- 137 AI-generated 5 s videos (at central estimate)
+- 1,250 ten-minute social media sessions
+- 45 2-hour Netflix movies
+- 6 5-km car trips
+
+### Cross-category comparisons
+
+**Food vs. digital:** The hamburger (6,157 g CO₂e) is 6× more than a 5 km car trip, and more than a 2-hour PS5 gaming session + Netflix movie + 200 LLM flagship conversations combined. Coffee (756 g CO₂e for 1L) is comparable to 3–4 social media sessions or one Netflix movie.
+
+**Streaming vs. gaming vs. social feed:** A 2-hour Netflix movie (138 g CO₂e central) and a 2-hour PS5 session (209 g CO₂e central) are broadly comparable, but their energy profiles differ: Netflix is dominated by display + network data; PS5 is dominated by console + display with negligible network data. A 10-minute social feed session (4.9 g CO₂e) extrapolates to ~59 g CO₂e per 2 hours — roughly half of a Netflix movie — but the social feed includes much higher per-minute backend overhead (recommendation/ad-tech) relative to pure streaming.
+
+**Water footprint cross-category comparison:** The freshwater dimension reveals the food activities' true scale. The hamburger (~62 L) uses 35× more blue water than driving 5 km, and roughly 90× more than watching a 2-hour Netflix movie. Coffee (~9.5 L) sits between the car trip and digital activities. Digital activities (all well under 5 L) are negligible compared to food production water use.
 
 ### What dominates each activity
 
@@ -168,6 +216,10 @@ The gasoline car dwarfs all digital activities. A single 5 km car trip emits mor
 - **Social feed:** Network transmission (~44%) and DC recommendation/ad-tech (~53%) split roughly evenly; device is minor (~3%).
 - **Social upload:** Processing at upload time is negligible; storage cost scales with retention period.
 - **Gasoline car:** Fuel combustion (~87%); upstream extraction/refining adds 13–18%.
+- **Netflix streaming:** TV display power (~65%); network transmission (~29%); Netflix backend (~3%). At 4K, network energy share grows to dominate.
+- **Hamburger:** Beef production (~97% of CO₂e, ~88% of water); bun and cooking are minor.
+- **Coffee:** Cultivation and roasting (~95% of CO₂e); brewing ~5%. Water similarly dominated by cultivation.
+- **PS5 gaming:** Console power (~51%); display power (~43%); server backend (~3%); network data negligible.
 
 ### Hidden costs and where they matter most
 
@@ -176,6 +228,10 @@ The gasoline car dwarfs all digital activities. A single 5 km car trip emits mor
 **For LLM reasoning models,** the inference energy is 10–100× higher than lightweight models but the exact multiplier is undisclosed. Users who assume "AI queries are cheap" based on lightweight model benchmarks may underestimate flagship model costs by an order of magnitude.
 
 **For the car,** the upstream water footprint (1.76 L central for 5 km) is often overlooked — roughly 4.7 L of freshwater are consumed per litre of gasoline refined, primarily in crude oil extraction and refinery cooling.
+
+**For food activities,** the dominant hidden cost is agricultural water and land use embedded in beef and coffee production. The large CO₂e from beef reflects enteric fermentation (methane) and land-use change — neither of which is visible to the consumer. A hamburger's environmental cost per gram of protein is among the highest of any food.
+
+**For streaming vs. 4K specifically:** the resolution assumption matters more than any other single parameter for the Netflix activity. At 4K, the data volume is 14 GB for 2 hours versus 6 GB at 1080p — more than doubling the network energy contribution and potentially matching the TV power draw under high network intensity scenarios.
 
 ---
 
@@ -186,8 +242,8 @@ The gasoline car dwarfs all digital activities. A single 5 km car trip emits mor
 | Confidence | Meaning | Activities |
 |------------|---------|------------|
 | **high** | 1.5× or smaller span; anchored to primary measurements | Car trip |
-| **medium** | 5–8× span; methodology well-defined but parameters uncertain | LLM light, image upload, video upload |
-| **low** | 8–15× span; key component poorly measured | LLM flagship, image gen, social feed |
+| **medium** | 3–8× span; methodology well-defined but parameters uncertain | LLM light, image upload, video upload, Netflix, hamburger, coffee, PS5 |
+| **low** | 8–15× span; key component poorly measured | LLM flagship, image gen, social feed, food energy supply-chain |
 | **very low** | >20× span; no direct measurements for key component | Video generation |
 
 ### Major limitations
@@ -201,6 +257,12 @@ The gasoline car dwarfs all digital activities. A single 5 km car trip emits mor
 **Social media ad-tech overhead:** The 1.5× central multiplier is anchored to public Meta infrastructure energy disclosures but cannot be verified at per-session granularity. The 50× span ratio for social feed CO₂e is driven almost entirely by this multiplier.
 
 **Network energy extrapolation:** The Aslan 2018 halving rate applied to 2024 yields a theoretical minimum of ~0.003 kWh/GB. A practical floor of 0.015 kWh/GB is applied for WiFi to reflect observed efficiency slowdown. The Mytton 2024 critique applies: for streaming, the marginal energy per additional GB is lower than the average per-GB figure implies, because network infrastructure costs are largely fixed.
+
+**Food energy supply-chain:** Primary energy demand (CED) for beef and coffee production is derived from USDA ERS and LCA literature, which vary by allocation method and system boundary. The figures reported (Wh) represent fossil/primary energy inputs, not the full solar energy embedded in feed crops. Comparing food energy (Wh) directly with electrical energy (Wh) in digital activities requires care: both are reported in Wh, but the nature of the energy differs.
+
+**Coffee and beef water variability:** Blue-water footprints for coffee and beef vary enormously by region and production system. For coffee, the range spans 50–200 L/kg roasted (rain-fed vs. irrigated). For beef, 400–700 L/kg. The central estimates use global averages, which may overstate consumption for rain-fed systems.
+
+**Netflix backend energy:** Netflix ESG reports provide company-level electricity consumption but not per-stream granularity. The per-viewing-hour backend estimate (~5 Wh/hr central) is an order-of-magnitude derivation and should be treated as indicative only.
 
 ### Scope exclusions
 
@@ -222,4 +284,4 @@ Every number in `final_results.csv` is traceable:
 
 Reviewers can follow: chart bar → result row → notebook cell → source row → original citation.
 
-Source quality breakdown: 31 academic paper rows, 17 official document rows, 5 industry report rows, 2 engineering document rows (total 55 source data rows, 37 assumption rows).
+Source quality breakdown (updated for 12 activities): academic paper rows, official document rows, industry report rows, and engineering document rows — totalling 68 source data rows and 56 assumption rows across all 12 activities.

@@ -626,6 +626,174 @@ All sources listed should be publicly accessible:
 
 ---
 
+## Topic L: Netflix / Video Streaming (2-Hour Movie)
+
+### Why this matters
+
+Streaming a 2-hour movie requires estimating: (1) TV display power, (2) home network contribution, (3) internet backbone and CDN delivery energy (a function of data volume × network energy intensity), and (4) Netflix backend compute and storage overhead. The display is expected to dominate; network and backend are secondary but non-negligible at 1080p bitrates.
+
+### Evidence categories and recommended sources
+
+#### L1. TV active power — NRDC / LBNL television energy reports
+- **What it provides:** Measured on-mode power consumption for television sets by screen size and technology. Most relevant: 50-inch LED LCD class, measured at wall socket.
+- **Locator:** NRDC: https://www.nrdc.org/sites/default/files/televisions-energy-efficiency-policy-design-report.pdf ; LBNL: https://eta-publications.lbl.gov/sites/default/files/lbnl-52410.pdf
+- **Quality tier:** `industry_report` (NRDC testing) / `official_doc` (LBNL government research lab)
+- **Why best:** Independent laboratory measurements at the wall socket — far more reliable than manufacturer claimed power figures. Covers a full range of TV screen classes.
+- **Limitations:** Models tested vary by year; most current reports reflect 2020–2022 units. OLED TVs draw less; older LED draws more. Bright-room calibration mode power can exceed tested figures by 2–3×.
+
+#### L2. Netflix bitrate and data volume per resolution — Netflix official documentation
+- **What it provides:** Data usage per hour at each quality tier (SD / HD 1080p / Ultra HD 4K) in GB/hr and required Mbps.
+- **Locator:** https://help.netflix.com/en/node/306
+- **Quality tier:** `official_doc`
+- **Why best:** Primary Netflix source for bitrate assumptions. Directly sets the data volume for network energy calculation.
+- **Limitations:** Reports maximum Mbps (variable bitrate can be lower in practice). Actual data consumption often 20–30% below stated maximums due to adaptive bitrate scaling.
+
+#### L3. Netflix backend energy — Netflix ESG / Sustainability Reports
+- **What it provides:** Total Netflix annual electricity consumption (all operations including AWS cloud). Cross-referenced with estimated viewing hours to derive Wh/viewing-hour for backend delivery.
+- **Locator:** https://s22.q4cdn.com/959853165/files/doc_downloads/2023/05/2022-Netflix-ESG-Report.pdf
+- **Quality tier:** `industry_report`
+- **Why best:** Primary company disclosure. Only available source for Netflix-specific backend energy at company level.
+- **Limitations:** Self-reported. May not reflect full scope 3 cloud energy. Allocation to specific streaming vs. corporate activity not disclosed. Treat as order-of-magnitude estimate.
+
+#### L4. IEA 2020 streaming energy breakdown (already in source_data.csv as SD_D003, SD_D004)
+- **What it provides:** Cross-check: device 72% / network 23% / data center 5% of total streaming energy. 0.077 kWh/hr for average global streaming.
+- **Why useful:** Provides a self-consistent system-level sanity check for the component-by-component estimate.
+
+### Working values to extract
+- 50-inch LED TV on-mode power (W), range and central: SD_L001
+- Netflix HD 1080p data usage (GB/hr): SD_L002
+- Netflix backend energy per viewing-hour (Wh/hr): SD_L003
+- Home router power (already covered by AS_NF005 as assumption, not a separate source row)
+
+---
+
+## Topic M: Hamburger (100 g Beef Patty)
+
+### Why this matters
+
+The hamburger's footprint is dominated by beef production, which drives large CO2e through enteric fermentation, land-use change, and manure management. Water footprint is similarly dominated by beef (irrigation of feed crops, drinking water). Cooking energy and bun/vegetable components are small by comparison but are included for completeness.
+
+### Evidence categories and recommended sources
+
+#### M1. Food lifecycle CO2e — Poore & Nemecek 2018 (Science)
+- **Full name:** "Reducing food's environmental impacts through producers and consumers"
+- **Authors:** Poore, J., Nemecek, T.
+- **Year:** 2018 (Science, Vol. 360, Issue 6392, doi: 10.1126/science.aaq0216)
+- **What it provides:** Global meta-analysis of lifecycle GHG emissions for 570 food products from 119 countries. Beef from beef herds: median 60 kg CO2e/kg retail weight; range 9–105 kg CO2e/kg. Bun component (wheat-based products): ~1.4 kg CO2e/kg.
+- **Locator:** https://www.science.org/doi/10.1126/science.aaq0216 ; supplementary data: https://science.sciencemag.org/content/suppl/2018/06/01/science.aaq0216.DC1
+- **Quality tier:** `academic_paper`
+- **Why best:** The gold-standard food LCA study. Largest dataset, covers full supply chain, includes land-use change. Widely used in IPCC reports and policy documents.
+- **Limitations:** Uses functional unit of kg product at retail; assumes global average production mix. Does not separate fast-food vs. home-cooked. Published 2018; land-use-change figures may have evolved.
+
+#### M2. Blue water footprint of beef — Mekonnen & Hoekstra 2012
+- **Full name:** "A global assessment of the water footprint of farm animal products"
+- **Authors:** Mekonnen, M.M., Hoekstra, A.Y.
+- **Year:** 2012 (Ecosystems, doi: 10.1007/s10980-012-9775-z)
+- **What it provides:** Global average water footprints by animal product, broken down into blue (surface/groundwater), green (precipitation), and grey (pollution dilution) water. Beef blue water: 550 L/kg; total virtual water 15,400 L/kg (mostly green — not used here).
+- **Locator:** https://link.springer.com/article/10.1007/s10584-011-0067-5
+- **Quality tier:** `academic_paper`
+- **Why best:** Most comprehensive global blue-water footprint dataset for animal products. Blue water is the correct metric for freshwater consumption accounting.
+- **Limitations:** Global average masks wide regional variation (dryland cattle: minimal blue water; feedlot with irrigated feed: very high). 2012 data.
+
+#### M3. Beef production primary energy — Canning et al. 2010 (USDA ERS)
+- **Full name:** "Energy Use in the US Food System"
+- **Authors:** Canning, P., Charles, A., Huang, S., Polenske, K.R., Waters, A.
+- **Year:** 2010 (USDA ERS Economic Information Bulletin No. 94)
+- **What it provides:** Primary fossil energy demand by food system stage (agriculture, processing, transport, retail, home preparation). Meat production energy: approximately 30–55 MJ/kg retail for beef-class products.
+- **Locator:** https://www.ers.usda.gov/webdocs/publications/46457/8175_eib94_1_.pdf
+- **Quality tier:** `official_doc`
+- **Why best:** USDA government data covering full US food system supply chain. Distinguishes fossil/primary energy from embedded solar energy.
+- **Limitations:** US-specific. Does not isolate beef alone cleanly from all cattle products. Published 2010 — methodology may have shifted.
+
+#### M4. Cooking energy — direct estimation
+- Cooking one hamburger patty: electric griddle or burner ~1500–2000 W × 4–5 min = 100–170 Wh. Central 150 Wh. No single academic reference needed for this direct estimate; it is derived from appliance power specs.
+
+### Working values to extract
+- Beef CO2e per kg retail (kg CO2e/kg), low/central/high: SD_M001
+- Beef blue water per kg (L/kg), low/central/high: SD_M002
+- Wheat/bun CO2e per kg (kg CO2e/kg): SD_M003
+- Beef production primary energy (MJ/kg), range: SD_M004
+
+---
+
+## Topic N: Black Coffee (1 Litre, Drip/Filter)
+
+### Why this matters
+
+The footprint of 1L of black coffee comes primarily from the cultivation and processing of the coffee beans, not from brewing energy. Most of the lifecycle CO2e is generated upstream (cultivation, drying/washing, roasting, transport) and the water footprint is mainly from irrigation at origin. Brewing energy is secondary.
+
+### Evidence categories and recommended sources
+
+#### N1. Coffee lifecycle CO2e — multiple LCA studies
+- **Key sources:**
+  - Salomone, R. (2003): LCA of Sicilian coffee. *International Journal of LCA*, 8(3), 147–163. Provides early foundational data.
+  - Humbert, S. et al. (2009): LCA of Nespresso coffee capsule system. Provides per-cup estimates.
+  - Roibás, L. et al. (2023): review and synthesis of coffee LCA studies; range 8–20 kg CO2e/kg roasted coffee.
+- **Quality tier:** `academic_paper`
+- **What they provide:** GHG footprint per kg roasted coffee including cultivation, washing, drying, roasting, packaging, transport. Range 8–20 kg CO2e/kg depending on origin and allocation method.
+- **Why best:** Multiple peer-reviewed studies provide a range for the central estimate. No single "gold standard" exists comparable to Poore & Nemecek for coffee.
+- **Limitations:** Wide range due to different origins, processing methods, system boundaries, and allocation rules. Studies from 2003–2023 reflect different production contexts.
+
+#### N2. Coffee blue water footprint — Hoekstra & Mekonnen 2012
+- **Full name:** "The water footprint of coffee and tea consumption in the Netherlands"
+- **Authors:** Hoekstra, A.Y., Mekonnen, M.M.
+- **Year:** 2012 (*Ecological Economics*, doi: 10.1016/j.ecolecon.2011.09.029)
+- **What it provides:** Water footprint of coffee by type: Arabica blue water ≈ 140 L/kg roasted. Total virtual water ~17,000 L/kg (mostly green/rain — not used here).
+- **Locator:** https://www.sciencedirect.com/science/article/abs/pii/S0921800911003144
+- **Quality tier:** `academic_paper`
+- **Why best:** Most cited water footprint analysis for coffee from the leading water footprint research group.
+- **Limitations:** Global average; irrigated-region coffee has much higher blue water.
+
+#### N3. Drip coffee maker energy — LBNL / DOE appliance data
+- **What it provides:** Measured power and brew-cycle duration for standard drip coffee makers: heating element 800–1000 W, brew cycle ~5–8 minutes. Implies ~65–130 Wh per litre.
+- **Locator:** https://eta-publications.lbl.gov/sites/default/files/lbnl-52410.pdf
+- **Quality tier:** `official_doc`
+- **Why best:** Government laboratory measurement; LBNL appliance energy measurement program is the standard US reference.
+- **Limitations:** Varies by coffee maker model. Warming plate energy excluded from session boundary.
+
+### Working values to extract
+- Coffee lifecycle CO2e (kg CO2e/kg roasted coffee), low/central/high: SD_N001
+- Coffee blue water (L/kg roasted coffee), low/central/high: SD_N002
+- Drip coffee maker energy per litre brewed (Wh/L): SD_N003
+
+---
+
+## Topic O: PlayStation 5 Online Multiplayer Gaming (2 Hours)
+
+### Why this matters
+
+PS5 gaming energy is driven by console power (~120 W typical during gameplay) and display power (~100 W for 50-inch LED). Network data consumption for online gaming is much smaller than for video streaming, so network energy is a minor component. Game server backend energy is the least transparent and most poorly sourced component.
+
+### Evidence categories and recommended sources
+
+#### O1. PS5 power consumption — independent hardware testing
+- **Key sources:**
+  - Digital Foundry / Eurogamer PS5 deep-dive (2020): wall-socket measurement, gameplay range 100–217 W.
+  - Tom's Hardware PS5 power consumption test: confirms 100–200 W range across game titles.
+  - Sony official spec sheet: maximum rated power 340 W (not a typical gameplay figure).
+- **Locator:** https://www.eurogamer.net/digitalfoundry-2020-ps5-deep-dive
+- **Quality tier:** `industry_report`
+- **Why best:** Independent wall-socket measurements across multiple game titles. The most credible available data for a consumer gaming device.
+- **Limitations:** Not peer-reviewed. Measurements taken at PS5 launch; typical gameplay power may vary with game type and PS5 software updates.
+
+#### O2. Online gaming data transfer — ISP documentation and game industry guidance
+- **What it provides:** Typical bandwidth consumption for online multiplayer gaming: 40–300 MB/hr depending on game type, player count, and presence of voice chat.
+- **Locator:** Various ISP bandwidth guidance (e.g., https://www.xfinity.com/hub/internet/online-gaming-speed); game developer documentation.
+- **Quality tier:** `industry_report`
+- **Why best:** Only available source type; no academic peer-reviewed literature specifically quantifies per-session multiplayer data volumes.
+- **Limitations:** Range is wide and game-type specific. Not independently verified. Secondary commentary level sourcing.
+
+#### O3. Game server power per player — engineering estimation
+- No primary academic literature quantifies per-player game server energy. The allocation assumption (AS_PS004) is derived from a first-principles engineering estimate: typical server 200–500 W serving 50–100 players = 2–10 W/player. Treated as a high-uncertainty assumption.
+- The "hidden cost" from server backend is expected to be small relative to console + display power for this activity type.
+
+### Working values to extract
+- PS5 gameplay power (W), low/central/high: SD_O001
+- Online gaming data transfer (MB/hr), low/central/high: SD_O002
+- Game server power per player: derived assumption only (AS_PS004); no source row needed
+
+---
+
 ## Next Steps
 
 Once this plan is approved, proceed to Step 5: populate `source_data.csv` by extracting specific numeric values from each listed source, one row per value, following the schema in `doc/03_output_schema.md`.
@@ -640,4 +808,8 @@ Priority extraction order:
 7. Open-Sora 2025 + Factorial Funds (Topic G) — video generation (lowest confidence)
 8. Masanet 2020 + Shehabi 2016 + IEA 2024 (Topic H) — social media data center
 9. SCARIF 2024 + HPE/Dell PCF (Topic J) — embodied carbon
+10. NRDC/LBNL TV power + Netflix ESG + Netflix bitrate (Topic L) — Netflix streaming
+11. Poore & Nemecek 2018 + Mekonnen & Hoekstra 2012 + Canning 2010 (Topic M) — hamburger
+12. Multiple coffee LCA studies + Hoekstra coffee water (Topic N) — coffee
+13. Digital Foundry PS5 power + ISP gaming data (Topic O) — PS5 gaming
 10. Patterson 2021/2022 + Strubell 2019 (Topic K) — training allocation

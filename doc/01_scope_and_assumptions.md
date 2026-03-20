@@ -24,6 +24,10 @@ Estimate the resource use for each of the following:
 6. Uploading and storing one 5-second 720p video on a social media platform such as TikTok or Instagram
 7. Scrolling a social media feed on a phone for 10 minutes, effectively watching 9 minutes of streamed video while skipping many videos and generating analytics and behavioral tracking data
 8. Driving 5 kilometers in a small 5-seat gasoline car such as a Volkswagen or Toyota class vehicle
+9. Watching a 2-hour movie from Netflix over home WiFi on a 50-inch LED television
+10. Eating one hamburger with a 100 g beef patty (no cheese)
+11. Drinking 1 litre of brewed black coffee (drip/filter method)
+12. Playing 2 hours of online multiplayer gaming on PlayStation 5 on a 50-inch LED screen over home WiFi
 
 ## Metrics to report
 
@@ -403,6 +407,147 @@ Assume:
 - manufacturing of car
 - road construction and maintenance
 - parking infrastructure
+
+## 9) Watching a 2-hour Netflix movie (WiFi + 50-inch LED TV)
+
+### Definition
+A single completed 2-hour movie-streaming session from Netflix, watched on a 50-inch LED smart television using its native Netflix application, over a home WiFi connection.
+
+### Functional unit
+One 2-hour movie streaming session.
+
+### Include
+
+- Marginal electricity use of the 50-inch LED display during the 2-hour session
+- Marginal electricity contribution of the home WiFi router attributable to the session
+- Internet transmission (ISP last-mile, backbone, CDN, and edge delivery) at 1080p HD quality
+- Netflix-side backend resource use: CDN caching, telemetry, API delivery, and storage
+- Amortized embodied digital infrastructure share, consistent with other activities
+
+### Exclude
+
+- Manufacturing of the television
+- Manufacturing of the router
+- Browsing or searching for content before playback begins
+- Advertising infrastructure (Netflix is a subscription service without standard ad delivery)
+
+### Required assumptions resolved
+
+- **Playback resolution:** 1080p HD as central estimate (5 Mbps; 3 GB/hr; 6 GB for 2 hours). Low scenario: 720p/SD mix (3 GB). High scenario: 4K UHD (14 GB).
+- **Playback device type:** 50-inch LED smart TV with native Netflix app. No separate streaming stick or external device.
+- **TV power:** Central 100 W (NRDC/LBNL measured range 68–130 W). Low 70 W; High 150 W.
+- **Session scope:** Pure playback of a chosen movie; no browsing overhead.
+
+---
+
+## 10) Eating one hamburger with a 100 g beef patty
+
+### Definition
+One hamburger consisting of a 100 g raw beef patty, a standard bun, and typical vegetable and condiment components. No cheese.
+
+### Functional unit
+One hamburger meal item.
+
+### Include
+
+- Beef production and processing attributable to the 100 g raw patty (enteric fermentation, feed production, land-use change, processing, transport — system boundary cradle to retail, per Poore & Nemecek 2018)
+- Bun (approximately 50 g): wheat cultivation, milling, baking, packaging, and transport
+- Typical vegetable and condiment components (approximately 30 g vegetables + 10 g condiments)
+- Direct cooking energy (pan-frying or grilling the patty and toasting the bun)
+- Freshwater consumption across the beef supply chain (blue water only, not precipitation)
+
+### Exclude
+
+- Cheese (excluded per task specification)
+- Fries, drink, or side items
+- Restaurant building overhead or labor
+- Food waste after serving
+- Plate, tray, or cutlery manufacturing
+
+### Required assumptions resolved
+
+- **Patty weight definition:** 100 g refers to raw pre-cooking weight. Cooking causes ~25–30% weight loss.
+- **Burger composition:** 100 g raw beef + 50 g bun + 30 g vegetables (lettuce, tomato, onion) + 10 g condiments (ketchup, mustard).
+- **Cheese:** Excluded.
+- **Cooking energy:** Central 150 Wh (electric burner or griddle). Low 100 Wh; High 200 Wh.
+- **Primary source for CO2e:** Poore & Nemecek 2018 (Science) — median 60 kg CO2e/kg retail beef.
+- **Water:** Blue water footprint per Mekonnen & Hoekstra 2012 — 550 L/kg beef (central), range 400–700 L/kg.
+
+---
+
+## 11) Drinking 1 litre of black coffee (drip/filter)
+
+### Definition
+One litre of brewed black filter/drip coffee. No milk, cream, sugar, or sweeteners.
+
+### Functional unit
+One litre of brewed black coffee.
+
+### Include
+
+- Coffee cultivation and processing (wet or dry processing, fermentation, drying — embedded in lifecycle CO2e source)
+- Shipping and transport from origin to consuming country (embedded in lifecycle source)
+- Roasting (embedded in lifecycle source)
+- Packaging (embedded in lifecycle source)
+- Brewing energy (electric drip coffee maker)
+- Tap water used to brew the coffee (~1.1 L input per 1 L output)
+- Blue-water freshwater consumption from coffee cultivation
+
+### Exclude
+
+- Milk, cream, sugar, syrups
+- Mug or cup manufacturing
+- Coffee machine manufacturing
+- Café building overhead
+- Warming plate energy after brewing
+
+### Required assumptions resolved
+
+- **Brewing method:** Electric drip/filter coffee maker (most common household method).
+- **Coffee dose:** 60 g roasted coffee per litre (SCAA standard range: 55–65 g/L).
+- **Brewing energy:** Central 80 Wh/L. Low 60 Wh; High 120 Wh.
+- **CO2e source:** Multiple LCA studies synthesised: 8–20 kg CO2e/kg roasted coffee. Central 12 kg CO2e/kg.
+- **Blue water source:** Hoekstra & Mekonnen 2012 — 140 L/kg roasted coffee (global average). Low 50 L/kg; High 200 L/kg.
+- **Pre-ground vs whole bean:** Pre-ground assumed; grinding energy negligible and excluded.
+
+---
+
+## 12) Playing 2 hours of online multiplayer gaming on PlayStation 5
+
+### Definition
+A 2-hour online multiplayer gaming session on a PlayStation 5 console, displayed on a 50-inch LED television, connected via home WiFi.
+
+### Functional unit
+One 2-hour online multiplayer gaming session.
+
+### Include
+
+- Marginal electricity use of the PS5 console during active gameplay
+- Marginal electricity use of the 50-inch LED display during gameplay
+- Marginal home WiFi router contribution (same methodology as Netflix activity)
+- Internet data transmission during the session (gameplay packets, telemetry, matchmaking)
+- Online game backend infrastructure attributable to the session (dedicated game servers, matchmaking, anti-cheat, telemetry)
+- Voice chat overhead where included in the representative scenario (included at low overhead level in central estimate)
+- Amortized embodied digital infrastructure share, consistent with other activities
+
+### Exclude
+
+- Game download or patch/update data
+- Console manufacturing
+- Television manufacturing
+- Router manufacturing
+- Background downloads during the session
+
+### Required assumptions resolved
+
+- **PS5 power:** Central 120 W during typical online multiplayer gameplay (Digital Foundry measurements: 100–217 W). Low 80 W; High 200 W.
+- **Display power:** Same 100 W central as Netflix activity (same 50-inch LED TV hardware assumption).
+- **Session type:** Generic online multiplayer (not game-download or update session).
+- **Gaming data transfer:** Central 100 MB/hr (0.1 GB/hr; 0.2 GB for 2h). Low 40 MB/hr; High 300 MB/hr.
+- **Game server infrastructure:** Central 8 W server power per player (~16 Wh for 2h). Low 4 W; High 15 W.
+- **Voice chat:** Included at low overhead in central estimate (bundled into data transfer estimate).
+
+---
 
 # Research requirements for the later analysis
 
