@@ -95,8 +95,8 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
           <YAxis
             type="category"
             dataKey="label"
-            width={220}
-            tick={{ fontSize: 12 }}
+            width={70}
+            tick={{ fontSize: 11 }}
             tickLine={false}
           />
           <Tooltip content={<CustomTooltip />} />

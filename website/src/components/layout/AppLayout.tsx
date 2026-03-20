@@ -38,13 +38,17 @@ export function AppLayout() {
 
   // Chart view
   return (
-    <main className="mx-auto flex max-w-screen-xl gap-6 px-4 py-6">
-      {/* Desktop sidebar + mobile trigger (FilterPanel handles both) */}
-      <FilterPanel />
+    <main className="w-full px-2 py-6">
+      {/* Filter button row */}
+      <div className="mb-3 px-2">
+        <FilterPanel />
+      </div>
 
-      {/* Chart area */}
-      <div className="flex-1 min-w-0 space-y-4">
-        <ChartControls />
+      {/* Chart area — full width */}
+      <div className="min-w-0 space-y-4">
+        <div className="px-2">
+          <ChartControls />
+        </div>
         <div className="overflow-y-auto">
           <ComparisonChart data={chartData} />
         </div>
