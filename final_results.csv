@@ -23,3 +23,15 @@ social_feed_10min,water_l,0.004078324666666666,0.0248822343,0.384440363,L,low
 gasoline_car_5km,co2e_g,840.84,996.1874999999999,1226.61,g_co2e,high
 gasoline_car_5km,energy_wh,3320.561941251596,3921.5686274509803,4819.2771084337355,Wh,high
 gasoline_car_5km,water_l,1.0499999999999998,1.7625000000000002,2.4749999999999996,L,medium
+netflix_movie_2h_wifi_50in_led,energy_wh,164.0,310.0,1175.0,Wh,medium
+netflix_movie_2h_wifi_50in_led,co2e_g,60.352,137.95,646.25,g_co2e,medium
+netflix_movie_2h_wifi_50in_led,water_l,0.21121428799999997,0.69963652,4.1922731,L,low
+hamburger_100g_beef_patty,co2e_g,2126.8,6156.75,8200.0,g_co2e,medium
+hamburger_100g_beef_patty,energy_wh,975.0,1302.7777777777778,1769.4444444444443,Wh,low
+hamburger_100g_beef_patty,water_l,46.690000000000005,62.428533800000004,77.9285338,L,medium
+coffee_1l_black,co2e_g,422.08,755.6,1566.0,g_co2e,medium
+coffee_1l_black,energy_wh,754.4444444444445,1163.3333333333333,1786.6666666666665,Wh,low
+coffee_1l_black,water_l,3.6,9.5,16.1,L,medium
+ps5_multiplayer_2h_wifi_50in_led,energy_wh,313.4,469.0,781.0,Wh,medium
+ps5_multiplayer_2h_wifi_50in_led,co2e_g,115.3312,208.705,429.55,g_co2e,medium
+ps5_multiplayer_2h_wifi_50in_led,water_l,0.4036253527999999,1.058482348,2.786523652,L,low
