@@ -197,8 +197,8 @@ Hamburger 100 g         ██████████████████�
 Gasoline car 5 km       ████████████████████████████████████  996 g
 Coffee 1 L              ██████████████████████████████  756 g
 PS5 gaming 2 h          ████████  209 g
-Netflix movie 2 h       █████  138 g
 LLM flagship 1 h        █████  163 g
+Netflix movie 2 h       █████  138 g
 Video gen 5 s           ██  45 g
 Feed scroll 1 h         █  29 g
 LLM light 1 h           ▌  12 g
@@ -226,7 +226,7 @@ Food activities and driving dominate all digital activities by 1–3 orders of m
 
 **Food vs. digital:** The hamburger (6,157 g CO₂e) exceeds a 1-hour flagship LLM session + a 2-hour Netflix movie + a 2-hour PS5 session combined (~510 g CO₂e) by more than 12×. Coffee (756 g CO₂e) exceeds a 1-hour flagship LLM session (163 g CO₂e) by nearly 5×.
 
-**Water footprint cross-category:** Food activities dominate water use. The hamburger (~62 L) uses 35× more blue water than driving 5 km, and roughly 90× more than a 2-hour Netflix movie. All digital activities consume well under 5 L of freshwater, with the flagship LLM 1-hour session the largest digital water user at ~0.83 L central.
+**Water footprint cross-category:** Food activities dominate water use. The hamburger (~62 L) uses 35× more blue water than driving 5 km, and roughly 90× more than a 2-hour Netflix movie. All digital activities consume well under 5 L of freshwater, with the PS5 session the largest digital water user at ~1.06 L central.
 
 ### What dominates each activity
 
