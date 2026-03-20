@@ -37,10 +37,12 @@ The Resource Comparison Website is a static, interactive tool designed to visual
 - **Modern & Clean Design**: Use a contemporary UI framework/library (e.g., Tailwind CSS, Radix UI, or Shadcn/ui).
 - **Responsive**: The website must work well on desktops, tablets, and mobile devices.
 - **Accessibility**: Follow WCAG 2.1 guidelines for contrast, keyboard navigation, and screen reader support.
+- **Fit data to screen**: The website should not require horizontal scrolling. In the visualization, the list of activities (that can grow and shrink) should be as rows, not as columns, so scrolling happens vertically.
 
 ### 3.2 Performance
 - **Static Site Performance**: Fast initial load and smooth interactions even with complex visualizations.
 - **Calculation Efficiency**: Browser-side calculations should not cause noticeable UI lag.
+- **TreeShaking**: Minimize bundle size by removing unused code.
 
 ### 3.3 Reliability
 - **Data Integrity**: Ensure calculations match the results produced by the Jupyter notebook.
