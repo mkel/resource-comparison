@@ -1,0 +1,101 @@
+import { useAppStore } from '@/store/app-store'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '@/components/ui/sheet'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { ConfidenceBadge } from '@/components/shared/ConfidenceBadge'
+import { AssumptionCard } from './AssumptionCard'
+import { SourceCard } from './SourceCard'
+
+export function ActivityDetailPanel() {
+  const selectedActivityId = useAppStore((s) => s.selectedActivityId)
+  const setSelectedActivity = useAppStore((s) => s.setSelectedActivity)
+  const data = useAppStore((s) => s.data)
+  const activeMetric = useAppStore((s) => s.activeMetric)
+
+  if (!selectedActivityId || !data) return null
+
+  const activity = data.activities.find((a) => a.activity_id === selectedActivityId)
+  if (!activity) return null
+
+  const result = data.results.find(
+    (r) => r.activity_id === selectedActivityId && r.metric === activeMetric
+  )
+
+  const sources = data.sources.filter((s) => s.activity_id === selectedActivityId)
+  const assumptions = data.assumptions.filter((a) => a.activity_id === selectedActivityId)
+
+  return (
+    <Sheet open={!!selectedActivityId} onOpenChange={(open) => !open && setSelectedActivity(null)}>
+      <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
+        <SheetHeader>
+          <SheetTitle>{activity.activity_label}</SheetTitle>
+          <SheetDescription>{activity.functional_unit}</SheetDescription>
+        </SheetHeader>
+
+        <div className="mt-4 space-y-4">
+          {result && (
+            <div className="rounded-md border bg-muted/30 p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-2xl font-bold">
+                    {result.central.toFixed(3)}{' '}
+                    <span className="text-base font-normal text-muted-foreground">{result.unit}</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Range: {result.low.toFixed(3)} – {result.high.toFixed(3)} {result.unit}
+                  </p>
+                </div>
+                <ConfidenceBadge confidence={result.confidence} />
+              </div>
+            </div>
+          )}
+
+          {activity.activity_description && (
+            <p className="text-sm text-muted-foreground">{activity.activity_description}</p>
+          )}
+
+          <Accordion type="multiple" defaultValue={['assumptions', 'sources']}>
+            <AccordionItem value="assumptions">
+              <AccordionTrigger>
+                Assumptions{assumptions.length > 0 && ` (${assumptions.length})`}
+              </AccordionTrigger>
+              <AccordionContent>
+                {assumptions.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No assumptions recorded for this activity.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {assumptions.map((a) => (
+                      <AssumptionCard key={a.assumption_id} assumption={a} />
+                    ))}
+                  </div>
+                )}
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="sources">
+              <AccordionTrigger>
+                Sources{sources.length > 0 && ` (${sources.length})`}
+              </AccordionTrigger>
+              <AccordionContent>
+                {sources.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No sources recorded for this activity.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {sources.map((s) => (
+                      <SourceCard key={s.source_value_id} source={s} />
+                    ))}
+                  </div>
+                )}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
