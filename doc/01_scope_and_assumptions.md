@@ -16,13 +16,13 @@ This is not a life-cycle assessment of the entire surrounding ecosystem. It is a
 
 Estimate the resource use for each of the following:
 
-1. A chat conversation of 10 messages with an LLM agent using a lightweight commercial model with medium effort
-2. A chat conversation of 10 messages with an LLM agent using a current flagship commercial model with high effort
+1. A 1-hour chat session (60 messages: 30 user turns + 30 assistant turns, 12 web-search tool calls) with an LLM agent using a lightweight commercial model with medium effort
+2. A 1-hour chat session (60 messages: 30 user turns + 30 assistant turns, 12 web-search tool calls) with an LLM agent using a current flagship commercial model with high effort and extended reasoning
 3. Generating one 2K-resolution image with Nano Banana 2 / Gemini 3.1 class image generation
 4. Generating one 5-second video at 720p with Veo 3.1 class video generation
-5. Uploading and storing one 2K-resolution image on a social media platform such as TikTok or Instagram
-6. Uploading and storing one 5-second 720p video on a social media platform such as TikTok or Instagram
-7. Scrolling a social media feed on a phone for 10 minutes, effectively watching 9 minutes of streamed video while skipping many videos and generating analytics and behavioral tracking data
+5. Uploading and storing 10 separate 2K-resolution images on a social media platform such as TikTok or Instagram, each for 1 year
+6. Uploading and storing one 30-second 720p video on a social media platform such as TikTok or Instagram for 1 year
+7. Scrolling a social media feed on a phone for 1 hour, effectively watching 54 minutes of streamed video while skipping 180 videos and generating analytics and behavioral tracking data
 8. Driving 5 kilometers in a small 5-seat gasoline car such as a Volkswagen or Toyota class vehicle
 9. Watching a 2-hour movie from Netflix over home WiFi on a 50-inch LED television
 10. Eating one hamburger with a 100 g beef patty (no cheese)
@@ -188,10 +188,10 @@ Also provide:
 
 # Activity-specific assumptions
 
-## 1) LLM conversation: lightweight model, medium effort
+## 1) LLM session: lightweight model, medium effort — 1 hour
 
 ### Definition
-A conversation consisting of 10 total chat messages with an LLM agent, including user and assistant turns, using a commercial lightweight model currently in real use from major providers such as OpenAI, Anthropic, or Google.
+A 1-hour chat session consisting of 60 total messages (30 user turns + 30 assistant turns) with an LLM agent, using a commercial lightweight model currently in real use from major providers such as OpenAI, Anthropic, or Google.
 
 ### Model selection requirement
 The eventual analysis must choose a lightweight model class that is:
@@ -210,24 +210,25 @@ This may be:
 Medium effort should represent a normal capable assistant response mode, not maximum internal reasoning effort.
 
 ### Tool usage
-This conversation must include:
+This session must include:
 
-- 2 web-search tool usages total
+- 12 web-search tool usages total (approximately one every 5 exchanges)
 
-### Token-budget requirement
-The eventual analysis must define a concrete token budget for this workload:
+### Token-budget and scaling requirement
+The eventual analysis must define a concrete workload for the 1-hour session:
 
 - average input tokens per user turn
 - average output tokens per assistant turn
-- tool-related tokens and context
-- any extra reasoning overhead associated with medium effort
+- web-search context injection per tool call
+- context accumulation behavior across turns (KV-cache overhead)
+- whether scaling from a shorter baseline is linear or non-linear
 
-It must choose a realistic concrete value, not leave this vague.
+It must explicitly assess context growth across the session, not assume linear scaling from shorter conversations.
 
-## 2) LLM conversation: flagship model, high effort
+## 2) LLM session: flagship model, high effort — 1 hour
 
 ### Definition
-A conversation consisting of 10 total chat messages with an LLM agent, using a current flagship commercial model from OpenAI, Anthropic, or Google.
+A 1-hour chat session consisting of 60 total messages (30 user turns + 30 assistant turns) with an LLM agent, using a current flagship commercial model from OpenAI, Anthropic, or Google.
 
 ### Model selection requirement
 The eventual analysis must choose a flagship model class that is:
@@ -250,19 +251,21 @@ High effort here should mean the provider’s advanced reasoning mode, comparabl
 - similar premium reasoning mode
 
 ### Tool usage
-This conversation must include:
+This session must include:
 
-- 2 web-search tool usages total
+- 12 web-search tool usages total (approximately one every 5 exchanges)
 
-### Token-budget requirement
-The eventual analysis must define a concrete token budget for this workload including:
+### Token-budget and scaling requirement
+The eventual analysis must define a concrete workload for the 1-hour session:
 
 - average input tokens per user turn
 - average output tokens per assistant turn
-- tool-related tokens and tool result context
+- tool-related tokens and tool result context injected per search
 - additional internal compute or inference overhead associated with high-effort reasoning
+- context accumulation behavior and whether it introduces non-linear scaling at session length
+- whether extended reasoning chains grow longer at later turns due to accumulated context
 
-This should be specific enough that the workload can be estimated, even if exact hidden provider internals are not public.
+This should be specific enough that the workload can be estimated, even if exact hidden provider internals are not public. Non-linear effects must be assessed explicitly, not assumed away.
 
 ### Training attribution
 Include:
@@ -305,10 +308,10 @@ Generate one 5-second video at 720p using a Veo 3.1 class commercial video gener
 
 - later social media upload and distribution unless counted separately
 
-## 5) Uploading and storing one 2K image on social media
+## 5) Uploading and storing 10 separate 2K images on social media
 
 ### Definition
-Upload one 2K-resolution image to a social media platform such as TikTok or Instagram and store it there for 1 year.
+Upload 10 separate 2K-resolution images to a social media platform such as TikTok or Instagram and store each for 1 year. Each image represents a separate upload/post and is processed independently.
 
 ### Include
 
@@ -328,10 +331,13 @@ Upload one 2K-resolution image to a social media platform such as TikTok or Inst
 - downstream viewing by other users
 - ad delivery caused by later audience engagement
 
-## 6) Uploading and storing one 5-second 720p video on social media
+### Batch overhead note
+The 10 images are treated as independent uploads. A small shared session overhead (analytics event, session establishment) is included but is negligible. Scaling from a single-image case is approximately linear.
+
+## 6) Uploading and storing one 30-second 720p video on social media
 
 ### Definition
-Upload one 5-second 720p video to a social media platform such as TikTok or Instagram and store it there for 1 year.
+Upload one 30-second 720p video to a social media platform such as TikTok or Instagram and store it there for 1 year.
 
 ### Include
 
@@ -352,21 +358,25 @@ Upload one 5-second 720p video to a social media platform such as TikTok or Inst
 - later viewer playback by other users
 - later ranking and ad-serving caused by audience consumption beyond what is directly tied to the upload event itself
 
-## 7) Scrolling a social media feed for 10 minutes on phone
+### Fixed vs. duration-proportional overhead note
+Transcoding has a fixed per-upload component (job setup, preview generation, moderation initiation) and a duration-proportional component (encoding time scales with video length). These must be modeled separately; simple proportional scaling from a shorter video baseline without addressing fixed overhead is not acceptable.
+
+## 7) Scrolling a social media feed for 1 hour on phone
 
 ### Definition
-A user scrolls a social media feed on a phone for 10 minutes.
+A user scrolls a social media feed on a phone for 1 hour.
 
 Assume:
 
-- total of 9 minutes of transmitted and decoded video playback
-- 30 videos skipped after 2 seconds each
+- total of 54 minutes of transmitted and decoded video playback
+- 180 videos skipped after 2 seconds each
+- total data: approximately 0.90 GB (0.81 GB playback + 0.09 GB skipped)
 - autoplay resolution as typically delivered by platform behavior
 - access-network assumption should use an average of Wi-Fi and mobile-network conditions, unless the later analysis finds it better to report both separately and then average them
 
 ### Include
 
-- marginal phone power for 10 minutes of feed use
+- marginal phone power for 1 hour of feed use
 - video decoding, screen, and radios attributable to the activity
 - network transmission for streamed previews and watched content
 - CDN and edge delivery
@@ -380,7 +390,7 @@ Assume:
 - small amortized share of serving infrastructure manufacture
 
 ### Important note
-This activity is not just 10 minutes of video streaming. It explicitly includes the hidden platform machinery triggered by feed usage.
+This activity is not just 1 hour of video streaming. It explicitly includes the hidden platform machinery triggered by feed usage. Scaling from a 10-minute baseline is approximately but not exactly linear — per-session fixed overhead is small, and behaviour assumptions (skips per minute, playback fraction) are approximately stationary over an hour.
 
 ## 8) Driving 5 km in a small gasoline car
 
