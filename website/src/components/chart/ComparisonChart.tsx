@@ -1,3 +1,4 @@
+import { useState, useRef } from 'react'
 import {
   BarChart,
   Bar,
@@ -38,16 +39,107 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
           {d.low.toFixed(3)} – {d.high.toFixed(3)}
         </span>
       </p>
-      <p className="text-muted-foreground capitalize">Confidence: {d.confidence.replace('_', ' ')}</p>
+      <p className="text-muted-foreground capitalize">
+        Confidence: {d.confidence.replace('_', ' ')}
+      </p>
     </div>
+  )
+}
+
+/** Wrap label text into lines fitting within maxChars characters. */
+function wrapLabel(text: string, maxChars: number): string[] {
+  const words = text.split(' ')
+  const lines: string[] = []
+  let current = ''
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word
+    if (candidate.length <= maxChars) {
+      current = candidate
+    } else {
+      if (current) lines.push(current)
+      current = word
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
+// At 9px font, ~11 chars fit in 68px
+const CHARS_PER_LINE = 11
+const LINE_HEIGHT = 11 // px between tspan baselines
+
+interface ExpandInfo {
+  label: string
+  rect: DOMRect
+}
+
+interface YAxisTickProps {
+  x?: number
+  y?: number
+  payload?: { value: string }
+  onExpand?: (info: ExpandInfo) => void
+  onCollapse?: () => void
+}
+
+function YAxisTick({ x = 0, y = 0, payload, onExpand, onCollapse }: YAxisTickProps) {
+  const textRef = useRef<SVGTextElement>(null)
+  const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const label = payload?.value ?? ''
+  const lines = wrapLabel(label, CHARS_PER_LINE)
+  const totalHeight = lines.length * LINE_HEIGHT
+  const startY = y - totalHeight / 2 + LINE_HEIGHT / 2
+
+  const fireExpand = () => {
+    if (textRef.current && onExpand) {
+      onExpand({ label, rect: textRef.current.getBoundingClientRect() })
+    }
+  }
+
+  const handleTouchStart = () => {
+    longPressTimer.current = setTimeout(fireExpand, 350)
+  }
+
+  const handleTouchEnd = () => {
+    if (longPressTimer.current) {
+      clearTimeout(longPressTimer.current)
+      longPressTimer.current = null
+    }
+    onCollapse?.()
+  }
+
+  return (
+    <g>
+      <text
+        ref={textRef}
+        x={x}
+        textAnchor="end"
+        fontSize={9}
+        fill="currentColor"
+        className="fill-muted-foreground"
+        style={{ cursor: 'default', userSelect: 'none' }}
+        onMouseEnter={fireExpand}
+        onMouseLeave={() => onCollapse?.()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+      >
+        {lines.map((line, i) => (
+          <tspan key={i} x={x} y={startY + i * LINE_HEIGHT}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
   )
 }
 
 export function ComparisonChart({ data }: ComparisonChartProps) {
   const logScale = useAppStore((s) => s.logScale)
   const setSelectedActivity = useAppStore((s) => s.setSelectedActivity)
-
   const activeMetric = useAppStore((s) => s.activeMetric)
+
+  const [expandedTick, setExpandedTick] = useState<ExpandInfo | null>(null)
+
   const METRIC_LABELS: Record<string, string> = {
     co2e_g: 'CO\u2082e (g)',
     energy_wh: 'Energy (Wh)',
@@ -62,7 +154,7 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
     )
   }
 
-  const chartHeight = Math.max(300, data.length * 48)
+  const chartHeight = Math.max(300, data.length * 72)
 
   return (
     <>
@@ -96,7 +188,12 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
             type="category"
             dataKey="label"
             width={70}
-            tick={{ fontSize: 11 }}
+            tick={
+              <YAxisTick
+                onExpand={(info) => setExpandedTick(info)}
+                onCollapse={() => setExpandedTick(null)}
+              />
+            }
             tickLine={false}
           />
           <Tooltip content={<CustomTooltip />} />
@@ -123,6 +220,20 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+
+      {/* Hover popup rendered outside SVG to avoid z-order issues */}
+      {expandedTick && (
+        <div
+          className="pointer-events-none fixed z-50 rounded-md border bg-popover px-3 py-1.5 text-sm font-medium text-foreground shadow-md"
+          style={{
+            left: expandedTick.rect.right + 8,
+            top: expandedTick.rect.top + expandedTick.rect.height / 2,
+            transform: 'translateY(-50%)',
+          }}
+        >
+          {expandedTick.label}
+        </div>
+      )}
 
       {/* Screen-reader accessible table */}
       <table className="sr-only" aria-label="Chart data">
