@@ -211,7 +211,7 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
               />
             ))}
             <ErrorBar
-              dataKey="errorHigh"
+              dataKey={(d: ChartDataPoint) => [d.errorLow, d.errorHigh]}
               width={4}
               strokeWidth={2}
               stroke="#374151"
