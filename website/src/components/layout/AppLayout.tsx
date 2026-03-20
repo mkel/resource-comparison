@@ -39,8 +39,14 @@ export function AppLayout() {
   // Chart view
   return (
     <main className="w-full px-2 py-6">
-      {/* Filter button row */}
-      <div className="mb-3 px-2">
+      {/* Title + filter button row */}
+      <div className="mb-3 px-2 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold leading-tight">Estimated resource use by activity</p>
+          <p className="text-xs text-muted-foreground">
+            Bars show the central estimate · lines show the uncertainty range (low–high)
+          </p>
+        </div>
         <FilterPanel />
       </div>
 
