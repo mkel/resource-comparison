@@ -26,8 +26,27 @@ export function ActivityDetailPanel() {
     (r) => r.activity_id === selectedActivityId && r.metric === activeMetric
   )
 
-  const sources = data.sources.filter((s) => s.activity_id === selectedActivityId)
-  const assumptions = data.assumptions.filter((a) => a.activity_id === selectedActivityId)
+  // Activity-specific assumptions + shared global assumptions (empty activity_id)
+  const activityAssumptions = data.assumptions.filter((a) => a.activity_id === selectedActivityId)
+  const sharedAssumptions = data.assumptions.filter((a) => a.activity_id === '')
+  const assumptions = [...activityAssumptions, ...sharedAssumptions]
+
+  // Source IDs explicitly referenced by the displayed assumptions
+  const referencedSourceIds = new Set(
+    assumptions.flatMap((a) => a.based_on_source_value_ids.split(' ').filter(Boolean))
+  )
+
+  // Activity-specific sources + shared global sources + any sources referenced by assumptions
+  const activitySources = data.sources.filter((s) => s.activity_id === selectedActivityId)
+  const sharedSources = data.sources.filter((s) => s.activity_id === '')
+  const directSourceIds = new Set([
+    ...activitySources.map((s) => s.source_value_id),
+    ...sharedSources.map((s) => s.source_value_id),
+  ])
+  const referencedSources = data.sources.filter(
+    (s) => referencedSourceIds.has(s.source_value_id) && !directSourceIds.has(s.source_value_id)
+  )
+  const sources = [...activitySources, ...sharedSources, ...referencedSources]
 
   return (
     <Sheet open={!!selectedActivityId} onOpenChange={(open) => !open && setSelectedActivity(null)}>
@@ -66,11 +85,15 @@ export function ActivityDetailPanel() {
               </AccordionTrigger>
               <AccordionContent>
                 {assumptions.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No assumptions recorded for this activity.</p>
+                  <p className="text-sm text-muted-foreground">No assumptions recorded.</p>
                 ) : (
                   <div className="space-y-2">
                     {assumptions.map((a) => (
-                      <AssumptionCard key={a.assumption_id} assumption={a} />
+                      <AssumptionCard
+                        key={a.assumption_id}
+                        assumption={a}
+                        isShared={a.activity_id !== selectedActivityId}
+                      />
                     ))}
                   </div>
                 )}
@@ -83,11 +106,15 @@ export function ActivityDetailPanel() {
               </AccordionTrigger>
               <AccordionContent>
                 {sources.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No sources recorded for this activity.</p>
+                  <p className="text-sm text-muted-foreground">No sources recorded.</p>
                 ) : (
                   <div className="space-y-2">
                     {sources.map((s) => (
-                      <SourceCard key={s.source_value_id} source={s} />
+                      <SourceCard
+                        key={s.source_value_id}
+                        source={s}
+                        isShared={s.activity_id !== selectedActivityId}
+                      />
                     ))}
                   </div>
                 )}

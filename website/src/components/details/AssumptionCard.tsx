@@ -9,15 +9,23 @@ const IMPACT_CONFIG: Record<string, { label: string; className: string }> = {
 
 interface AssumptionCardProps {
   assumption: Assumption
+  isShared?: boolean
 }
 
-export function AssumptionCard({ assumption }: AssumptionCardProps) {
+export function AssumptionCard({ assumption, isShared }: AssumptionCardProps) {
   const impactConfig = IMPACT_CONFIG[assumption.uncertainty_impact?.toLowerCase()] ?? null
 
   return (
     <div className="rounded-md border bg-muted/30 p-3 text-sm">
       <div className="flex items-start justify-between gap-2">
-        <p className="font-medium">{assumption.assumption_name}</p>
+        <div className="flex items-center gap-1.5 min-w-0">
+          <p className="font-medium">{assumption.assumption_name}</p>
+          {isShared && (
+            <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+              Shared
+            </span>
+          )}
+        </div>
         {impactConfig && (
           <span
             className={cn(

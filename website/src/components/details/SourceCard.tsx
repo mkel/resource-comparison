@@ -18,9 +18,10 @@ const TIER_CONFIG: Record<string, { label: string; className: string }> = {
 
 interface SourceCardProps {
   source: SourceDatum
+  isShared?: boolean
 }
 
-export function SourceCard({ source }: SourceCardProps) {
+export function SourceCard({ source, isShared }: SourceCardProps) {
   const tierConfig = TIER_CONFIG[source.quality_tier] ?? {
     label: source.quality_tier,
     className: 'bg-gray-100 text-gray-800 border-gray-200',
@@ -35,7 +36,14 @@ export function SourceCard({ source }: SourceCardProps) {
     <div className="rounded-md border bg-muted/30 p-3 text-sm">
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
-          <p className="font-medium leading-tight">{source.source_title}</p>
+          <div className="flex items-center gap-1.5">
+            <p className="font-medium leading-tight">{source.source_title}</p>
+            {isShared && (
+              <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+                Shared
+              </span>
+            )}
+          </div>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {source.source_author}
             {source.source_year ? ` · ${source.source_year}` : ''}
