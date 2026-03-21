@@ -21,7 +21,7 @@
   - **Reasoning**: Robust, fast CSV parser for the browser.
 - **State Management**: **React Context API** or **Zustand**
   - **Reasoning**: To manage global state for filtered activities, selected metrics, and current autoscaling status.
-- **Calculation Engine**: A dedicated TypeScript module to mirror the logic from the Jupyter notebook (`analysis.ipynb`).
+- **Calculation Engine**: None required in-browser. All calculations are performed in the Jupyter notebook (`analysis.ipynb`) and results are loaded from `final_results.csv`.
 
 ## 5. Build Tooling
 - **Build Tool**: **Vite**
