@@ -63,28 +63,32 @@ const ASSUMPTIONS: Assumption[] = [
   },
 ]
 
+// Both components render a mobile card layout (md:hidden) and a desktop table layout
+// (hidden md:block). jsdom applies no CSS so both are in the DOM simultaneously —
+// use *AllBy* queries to avoid "found multiple elements" errors.
+
 describe('SourceDataTable', () => {
   it('renders all rows when search query is empty', () => {
     render(<SourceDataTable sources={SOURCES} searchQuery="" />)
-    expect(screen.getByText('SD_001')).toBeInTheDocument()
-    expect(screen.getByText('SD_002')).toBeInTheDocument()
+    expect(screen.getAllByText('SD_001').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('SD_002').length).toBeGreaterThan(0)
   })
 
   it('filters rows by search query', async () => {
     render(<SourceDataTable sources={SOURCES} searchQuery="IEA" />)
-    expect(screen.getByText('SD_001')).toBeInTheDocument()
-    expect(screen.queryByText('SD_002')).not.toBeInTheDocument()
+    expect(screen.getAllByText('SD_001').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('SD_002')).toHaveLength(0)
   })
 
   it('filters rows by parameter name', () => {
     render(<SourceDataTable sources={SOURCES} searchQuery="grid_intensity" />)
-    expect(screen.getByText('SD_001')).toBeInTheDocument()
-    expect(screen.queryByText('SD_002')).not.toBeInTheDocument()
+    expect(screen.getAllByText('SD_001').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('SD_002')).toHaveLength(0)
   })
 
   it('shows empty state message when no results match', () => {
     render(<SourceDataTable sources={SOURCES} searchQuery="xyznotfound" />)
-    expect(screen.getByText(/No results match/)).toBeInTheDocument()
+    expect(screen.getAllByText(/No results match/).length).toBeGreaterThan(0)
   })
 
   it('shows row count', () => {
@@ -96,34 +100,35 @@ describe('SourceDataTable', () => {
 describe('AssumptionsTable', () => {
   it('renders all rows when search query is empty', () => {
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="" />)
-    expect(screen.getByText('AS_001')).toBeInTheDocument()
-    expect(screen.getByText('AS_002')).toBeInTheDocument()
+    expect(screen.getAllByText('AS_001').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('AS_002').length).toBeGreaterThan(0)
   })
 
   it('filters by assumption name', () => {
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="grid_co2" />)
-    expect(screen.getByText('AS_001')).toBeInTheDocument()
-    expect(screen.queryByText('AS_002')).not.toBeInTheDocument()
+    expect(screen.getAllByText('AS_001').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('AS_002')).toHaveLength(0)
   })
 
   it('filters by rationale content', () => {
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="server replacement" />)
-    expect(screen.getByText('AS_002')).toBeInTheDocument()
-    expect(screen.queryByText('AS_001')).not.toBeInTheDocument()
+    expect(screen.getAllByText('AS_002').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('AS_001')).toHaveLength(0)
   })
 
   it('shows empty state when no matches', () => {
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="nothingmatches" />)
-    expect(screen.getByText(/No results match/)).toBeInTheDocument()
+    expect(screen.getAllByText(/No results match/).length).toBeGreaterThan(0)
   })
 
   it('sorts by column on header click', async () => {
     const user = userEvent.setup()
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="" />)
-    const impactHeader = screen.getByText('Impact')
+    // Target the column header specifically (not the <option> in the mobile sort select)
+    const impactHeader = screen.getByRole('columnheader', { name: /Impact/i })
     await user.click(impactHeader)
     // Both rows should still be visible after sort
-    expect(screen.getByText('AS_001')).toBeInTheDocument()
-    expect(screen.getByText('AS_002')).toBeInTheDocument()
+    expect(screen.getAllByText('AS_001').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('AS_002').length).toBeGreaterThan(0)
   })
 })
