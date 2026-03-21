@@ -1,15 +1,15 @@
 # Requirement Specification: Resource Comparison Website
 
 ## 1. Project Overview
-The Resource Comparison Website is a static, interactive tool designed to visualize the environmental impact (CO2e, energy, water) of various human activities. It uses CSV-based data sources (`activities.csv`, `assumptions.csv`, `source_data.csv`) and performs calculations on the fly in the browser to ensure transparency and extensibility.
+The Resource Comparison Website is a static, interactive tool designed to visualize the environmental impact (CO2e, energy, water) of various human activities. It uses the pre-computed `final_results.csv` as its primary data source, ensuring consistent and fast visualization.
 
 ## 2. Functional Requirements
 
 ### 2.1 Data Management & Extensibility
-- **CSV as Source of Truth**: The website must load and parse `activities.csv`, `assumptions.csv`, and `source_data.csv`.
-- **On-the-fly Calculations**: All final results (central estimate, low-high range) must be computed in the browser using the logic currently defined in the project (Jupyter notebook equivalent).
-- **Minimal Hardcoding**: Adding a new activity to `activities.csv` or a new data point to `source_data.csv` should reflect on the website without code changes.
-- **Dynamic Calculation Engine**: The engine must handle different calculation pathways for various activity categories (e.g., digital, transport, food).
+- **CSV as Source of Truth**: The website loads `final_results.csv` for the main visualization, along with `activities.csv`, `assumptions.csv`, and `source_data.csv` for detailed evidence and transparency.
+- **Pre-computed Results**: All final results (central estimate, low-high range) are computed in the Jupyter notebook (`analysis.ipynb`) and exported to `final_results.csv`.
+- **Minimal Hardcoding**: Adding a new activity or updating data in the source CSVs and re-running the analysis will reflect on the website without code changes.
+- **Traceability**: The website maintains traceability by linking visualized results to the underlying assumptions and source data.
 
 ### 2.2 Visualization & Interaction
 - **Interactive Comparison Chart**:
@@ -40,12 +40,12 @@ The Resource Comparison Website is a static, interactive tool designed to visual
 - **Fit data to screen**: The website should not require horizontal scrolling. In the visualization, the list of activities (that can grow and shrink) should be as rows, not as columns, so scrolling happens vertically.
 
 ### 3.2 Performance
-- **Static Site Performance**: Fast initial load and smooth interactions even with complex visualizations.
-- **Calculation Efficiency**: Browser-side calculations should not cause noticeable UI lag.
+- **Static Site Performance**: Fast initial load and smooth interactions by using pre-computed results.
+- **Efficient Data Loading**: Optimized parsing and loading of CSV files.
 - **TreeShaking**: Minimize bundle size by removing unused code.
 
 ### 3.3 Reliability
-- **Data Integrity**: Ensure calculations match the results produced by the Jupyter notebook.
+- **Data Integrity**: The website displays the exact results produced by the Jupyter notebook.
 - **Graceful Error Handling**: Handle missing data or malformed CSV entries without crashing the UI.
 
 ## 4. Constraint & Scope
