@@ -2,15 +2,7 @@ export type Metric = 'co2e_g' | 'energy_wh' | 'water_l'
 
 export type Confidence = 'very_low' | 'low' | 'medium' | 'high'
 
-export type ActivityCategory =
-  | 'llm_chat'
-  | 'image_generation'
-  | 'video_generation'
-  | 'social_media'
-  | 'transport'
-  | 'streaming'
-  | 'food'
-  | 'gaming'
+export type ActivityCategory = string
 
 export type ActiveView = 'chart' | 'explorer' | 'docs'
 

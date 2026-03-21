@@ -7,22 +7,11 @@ import type {
   Assumption,
   Metric,
   Confidence,
-  ActivityCategory,
 } from '@/types'
 import { logger } from './logger'
 
 const VALID_METRICS: Metric[] = ['co2e_g', 'energy_wh', 'water_l']
 const VALID_CONFIDENCES: Confidence[] = ['very_low', 'low', 'medium', 'high']
-const VALID_CATEGORIES: ActivityCategory[] = [
-  'llm_chat',
-  'image_generation',
-  'video_generation',
-  'social_media',
-  'transport',
-  'streaming',
-  'food',
-  'gaming',
-]
 
 export class DataLoadError extends Error {
   constructor(
@@ -106,7 +95,7 @@ function validateActivity(row: Record<string, unknown>, idx: number): Activity |
     typeof activity_label !== 'string' ||
     !activity_label ||
     typeof activity_category !== 'string' ||
-    !VALID_CATEGORIES.includes(activity_category as ActivityCategory)
+    !activity_category
   ) {
     logger.warn(`Skipping malformed activities.csv row at index ${idx}`, row)
     return null
@@ -114,7 +103,7 @@ function validateActivity(row: Record<string, unknown>, idx: number): Activity |
   return {
     activity_id,
     activity_label,
-    activity_category: activity_category as ActivityCategory,
+    activity_category,
     activity_description: typeof row.activity_description === 'string' ? row.activity_description : '',
     functional_unit: typeof row.functional_unit === 'string' ? row.functional_unit : '',
     baseline_or_variant: typeof row.baseline_or_variant === 'string' ? row.baseline_or_variant : '',

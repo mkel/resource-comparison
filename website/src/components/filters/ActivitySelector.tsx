@@ -1,18 +1,6 @@
 import { useAppStore } from '@/store/app-store'
-import { CATEGORY_LABELS } from '@/components/chart/categoryColors'
-import type { ActivityCategory } from '@/types'
+import { getCategoryLabel } from '@/components/chart/categoryColors'
 import { Button } from '@/components/ui/button'
-
-const ALL_CATEGORIES: ActivityCategory[] = [
-  'llm_chat',
-  'image_generation',
-  'video_generation',
-  'social_media',
-  'transport',
-  'streaming',
-  'food',
-  'gaming',
-]
 
 export function ActivitySelector() {
   const data = useAppStore((s) => s.data)
@@ -24,8 +12,9 @@ export function ActivitySelector() {
 
   if (!data) return null
 
-  const visibleCategories = ALL_CATEGORIES.filter((c) => selectedCategories.has(c))
-  const activitiesByCategory = visibleCategories
+  const allCategories = [...new Set(data.activities.map((a) => a.activity_category))]
+  const activitiesByCategory = allCategories
+    .filter((c) => selectedCategories.has(c))
     .map((cat) => ({
       category: cat,
       activities: data.activities.filter((a) => a.activity_category === cat),
@@ -54,7 +43,7 @@ export function ActivitySelector() {
         {activitiesByCategory.map(({ category, activities }) => (
           <div key={category}>
             <p className="mb-1 text-xs font-medium text-muted-foreground">
-              {CATEGORY_LABELS[category]}
+              {getCategoryLabel(category)}
             </p>
             <div className="space-y-1">
               {activities.map((activity) => {

@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import type { ChartDataPoint } from '@/types'
-import { CATEGORY_COLORS } from './categoryColors'
+import { getCategoryColor } from './categoryColors'
 import { useAppStore } from '@/store/app-store'
 
 interface ComparisonChartProps {
@@ -206,7 +206,7 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
             {data.map((entry) => (
               <Cell
                 key={entry.activity_id}
-                fill={CATEGORY_COLORS[entry.category]}
+                fill={getCategoryColor(entry.category)}
                 fillOpacity={0.85}
               />
             ))}

@@ -3,17 +3,6 @@ import type { AppData, Metric, ActivityCategory, ActiveView, LoadingState } from
 import { loadAppData } from '@/lib/data-loader'
 import { logger } from '@/lib/logger'
 
-const ALL_CATEGORIES: ActivityCategory[] = [
-  'llm_chat',
-  'image_generation',
-  'video_generation',
-  'social_media',
-  'transport',
-  'streaming',
-  'food',
-  'gaming',
-]
-
 interface AppState {
   data: AppData | null
   loadingState: LoadingState
@@ -61,7 +50,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   loadingState: 'idle',
   loadError: null,
   activeMetric: 'co2e_g',
-  selectedCategories: new Set(ALL_CATEGORIES),
+  selectedCategories: new Set<ActivityCategory>(),
   deselectedActivityIds: new Set(),
   logScale: false,
   selectedActivityId: null,
@@ -73,9 +62,10 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ loadingState: 'loading', loadError: null })
     try {
       const data = await loadAppData()
-      const { selectedCategories, deselectedActivityIds } = get()
-      const visibleActivityIds = computeVisibleIds(data, selectedCategories, deselectedActivityIds)
-      set({ data, loadingState: 'success', visibleActivityIds })
+      const { deselectedActivityIds } = get()
+      const allCategories = new Set(data.activities.map((a) => a.activity_category))
+      const visibleActivityIds = computeVisibleIds(data, allCategories, deselectedActivityIds)
+      set({ data, loadingState: 'success', selectedCategories: allCategories, visibleActivityIds })
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unknown error loading data'
       logger.error('Failed to load app data', err)

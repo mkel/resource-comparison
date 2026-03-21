@@ -1,22 +1,15 @@
 import { useAppStore } from '@/store/app-store'
-import { CATEGORY_COLORS, CATEGORY_LABELS } from '@/components/chart/categoryColors'
-import type { ActivityCategory } from '@/types'
+import { getCategoryColor, getCategoryLabel } from '@/components/chart/categoryColors'
 import { cn } from '@/lib/utils'
 
-const ALL_CATEGORIES: ActivityCategory[] = [
-  'llm_chat',
-  'image_generation',
-  'video_generation',
-  'social_media',
-  'transport',
-  'streaming',
-  'food',
-  'gaming',
-]
-
 export function CategoryFilter() {
+  const data = useAppStore((s) => s.data)
   const selectedCategories = useAppStore((s) => s.selectedCategories)
   const toggleCategory = useAppStore((s) => s.toggleCategory)
+
+  if (!data) return null
+
+  const allCategories = [...new Set(data.activities.map((a) => a.activity_category))]
 
   return (
     <div>
@@ -24,8 +17,9 @@ export function CategoryFilter() {
         Categories
       </h3>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        {ALL_CATEGORIES.map((cat) => {
+        {allCategories.map((cat) => {
           const active = selectedCategories.has(cat)
+          const color = getCategoryColor(cat)
           return (
             <button
               key={cat}
@@ -38,14 +32,14 @@ export function CategoryFilter() {
                   ? 'border-transparent text-white'
                   : 'border-border bg-background text-muted-foreground hover:bg-muted'
               )}
-              style={active ? { backgroundColor: CATEGORY_COLORS[cat] } : undefined}
+              style={active ? { backgroundColor: color } : undefined}
             >
               <span
                 className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: CATEGORY_COLORS[cat] }}
+                style={{ backgroundColor: color }}
                 aria-hidden="true"
               />
-              {CATEGORY_LABELS[cat]}
+              {getCategoryLabel(cat)}
             </button>
           )
         })}
