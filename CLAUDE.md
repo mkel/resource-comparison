@@ -52,3 +52,8 @@ A web frontend is planned. Specs are in `website/doc/` (architecture, requiremen
 - All code must be unit tested. Test error scenarios, too.
 - Keep the code clean and DRY.
 - Extract common code into reusable functions or components instead.
+
+## IMPORTANT agent instructions
+When running Python (python or python3) code, write it to a temporary .py file in temp directory and execute that file 
+rather than using python3 -c with inline code. DO NOT USE `python3 -c` to execute inline code. 
+This avoids permission check false positives on multiline strings. 
