@@ -4,7 +4,7 @@ export type Confidence = 'very_low' | 'low' | 'medium' | 'high'
 
 export type ActivityCategory = string
 
-export type ActiveView = 'chart' | 'explorer' | 'docs'
+export type ActiveView = 'chart' | 'explorer' | 'about'
 
 export type LoadingState = 'idle' | 'loading' | 'success' | 'error'
 
@@ -70,6 +70,7 @@ export interface AppData {
   sources: SourceDatum[]
   assumptions: Assumption[]
   scopeDoc: string
+  reportDoc: string
 }
 
 export interface ChartDataPoint {

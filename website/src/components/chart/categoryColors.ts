@@ -1,5 +1,5 @@
 const CATEGORY_COLORS: Record<string, string> = {
-  llm_chat: '#6366f1',
+  llm_chat: '#f472b6',
   image_generation: '#8b5cf6',
   video_generation: '#a855f7',
   social_consumption: '#3b82f6',

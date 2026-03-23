@@ -31,6 +31,7 @@ const MOCK_DATA = {
   sources: [],
   assumptions: [],
   scopeDoc: '',
+  reportDoc: '',
   activities: [
     {
       activity_id: 'llm_light',
@@ -97,8 +98,8 @@ describe('useAppStore', () => {
   })
 
   it('setActiveView updates active view', () => {
-    useAppStore.getState().setActiveView('explorer')
-    expect(useAppStore.getState().activeView).toBe('explorer')
+    useAppStore.getState().setActiveView('about')
+    expect(useAppStore.getState().activeView).toBe('about')
   })
 
   it('setSearchQuery updates search query', () => {

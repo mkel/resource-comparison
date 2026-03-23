@@ -170,18 +170,19 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
             }
           }}
         >
-          <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+          <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#2d3a50" />
           <XAxis
             type="number"
             scale={logScale ? 'log' : 'linear'}
             domain={logScale ? ['auto', 'auto'] : [0, 'auto']}
             allowDataOverflow={logScale}
             tickFormatter={(v: number) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v))}
+            tick={{ fill: '#8897af', fontSize: 11 }}
             label={{
               value: METRIC_LABELS[activeMetric] ?? activeMetric,
               position: 'insideBottom',
               offset: -4,
-              style: { fontSize: 12 },
+              style: { fontSize: 12, fill: '#8897af' },
             }}
           />
           <YAxis
@@ -214,7 +215,7 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
               dataKey={(d: ChartDataPoint) => [d.errorLow, d.errorHigh]}
               width={4}
               strokeWidth={2}
-              stroke="#374151"
+              stroke="#cbd5e1"
               direction="x"
             />
           </Bar>

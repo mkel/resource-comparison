@@ -13,6 +13,7 @@ export default defineConfig({
         { src: '../source_data.csv', dest: 'data' },
         { src: '../assumptions.csv', dest: 'data' },
         { src: '../doc/01_scope_and_assumptions.md', dest: 'data' },
+        { src: '../report.md', dest: 'data' },
       ],
     }),
   ],

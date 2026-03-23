@@ -5,7 +5,7 @@ import { ComparisonChart } from '@/components/chart/ComparisonChart'
 import { useChartData } from '@/components/chart/useChartData'
 import { ActivityDetailPanel } from '@/components/details/ActivityDetailPanel'
 import { DataExplorer } from '@/components/explorer/DataExplorer'
-import { DocsViewer } from '@/components/docs/DocsViewer'
+import { AboutViewer } from '@/components/docs/AboutViewer'
 
 export function AppLayout() {
   const data = useAppStore((s) => s.data)
@@ -28,10 +28,10 @@ export function AppLayout() {
     )
   }
 
-  if (activeView === 'docs') {
+  if (activeView === 'about') {
     return (
       <main className="mx-auto max-w-screen-xl px-4 py-6">
-        <DocsViewer />
+        <AboutViewer />
       </main>
     )
   }

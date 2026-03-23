@@ -8,7 +8,7 @@ export function DocsViewer() {
   if (!data) return null
 
   return (
-    <article className="prose prose-slate max-w-none">
+    <article className="prose prose-invert max-w-none">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{data.scopeDoc}</ReactMarkdown>
     </article>
   )
