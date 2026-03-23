@@ -6,7 +6,7 @@ import { BarChart3, Database, FileText } from 'lucide-react'
 const NAV_ITEMS: { view: ActiveView; label: string; icon: React.ReactNode }[] = [
   { view: 'chart', label: 'Compare', icon: <BarChart3 className="h-4 w-4" aria-hidden="true" /> },
   { view: 'explorer', label: 'Data', icon: <Database className="h-4 w-4" aria-hidden="true" /> },
-  { view: 'docs', label: 'Docs', icon: <FileText className="h-4 w-4" aria-hidden="true" /> },
+  { view: 'about', label: 'About', icon: <FileText className="h-4 w-4" aria-hidden="true" /> },
 ]
 
 export function NavBar() {
