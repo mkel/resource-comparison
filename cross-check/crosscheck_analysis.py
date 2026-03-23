@@ -9,6 +9,13 @@ import json
 from pathlib import Path
 
 # Our central values from final_results.csv
+# NOTE: These values are hard-coded duplicates of final_results.csv central values.
+# The script never actually reads final_results.csv at runtime, so this table will
+# silently go stale whenever the notebook is re-run and updates that file — any
+# change to a central estimate, addition of an activity, or removal of an activity
+# will not be reflected here until someone manually updates OUR_VALUES to match.
+# This defeats the purpose of having an analysis script. The values should be loaded
+# programmatically from final_results.csv instead of being duplicated here.
 OUR_VALUES = {
     "llm_light_medium_1h": {"energy_wh": 25.94, "water_l": 0.039, "co2e_g": 11.55},
     "llm_flagship_high_1h": {"energy_wh": 398.27, "water_l": 0.606, "co2e_g": 177.23},
@@ -63,6 +70,12 @@ CROSSCHECK_VALUES = {
         "co2e_g": (1015, "EPA: 2311g CO2/L × 8.8L/100km × 5km", "Within 2% of our 996g"),
     },
     "electric_car_5km": {
+        # NOTE: Basis mismatch — the 930 Wh reference here comes from EPA battery
+        # consumption (tank-to-wheel), but this project reports EV energy as
+        # well-to-wheel primary energy (see assumptions.csv lines 69 & 75, report.md:70).
+        # The ~2× apparent gap is an artifact of this methodological difference, not
+        # an error in our estimate. A WTW source should replace this reference value
+        # before treating the ✗ NEEDS REVIEW flag as actionable.
         "energy_wh": (930, "EPA: 186Wh/km × 5km", "Our 1955Wh is ~2× higher"),
         "co2e_g": (500, "IEA lifecycle: 100-130g/km × 5km", "Our 378g reasonable for cleaner grids"),
     },
@@ -84,6 +97,15 @@ CROSSCHECK_VALUES = {
         "water_l": (25, "Poore & Nemecek: tofu", "Very close to our 22.3L"),
     },
     "coffee_1l_black": {
+        # NOTE: System-boundary mismatch — the 1000 Wh reference is for drip brewing
+        # only, but source_data.csv:66 and assumptions.csv:60 put brewing at ~80–100 Wh/L.
+        # Our final value (1163 Wh) is the full-activity total (brewing + supply chain +
+        # embodied energy), which is ~10× larger than brewing alone. The apparent
+        # agreement here is coincidental: a brewing-only source at a wrong magnitude
+        # happens to land near our full-activity number. This causes crosscheck_summary.csv
+        # to mark coffee energy as validated on a comparison that is neither numerically
+        # correct nor on the same system boundary. Replace with a total-energy source
+        # before treating this validation as meaningful.
         "energy_wh": (1000, "drip coffee brewing", "Within 800-1500Wh of our 1163Wh"),
     },
 }

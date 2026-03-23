@@ -30,6 +30,15 @@ This document contains cross-check values from authoritative sources for the foo
 ### Water Footprint (L)
 | Source | Value (per kg) | Value (per 100g) | Our Value (per 100g) |
 |--------|---------------|------------------|---------------------|
+<!-- NOTE: Metric mismatch — the repo's water_l metric tracks blue water (freshwater
+     consumption/irrigation) only. source_data.csv:61 explicitly warns against using
+     the ~15,400 L/kg total virtual-water figure for beef, because that number bundles
+     green water (rainwater), blue water, and grey water together. The 15,000–17,000
+     L/kg figures in both rows below are total virtual water, not blue water. Comparing
+     them against our 62.28 L/100g blue-water estimate creates a fictitious ~25× gap.
+     Our value already aligns with the project's blue-water source (~55 L/100g). These
+     reference rows should be replaced with blue-water-only data before the discrepancy
+     here is treated as an actual finding. -->
 | Poore & Nemecek 2018 (freshwater) | ~15,000-17,000 L/kg | 1500-1700 L | 62.28 L |
 | Water footprint network (beef) | 15,415 L/kg | 1541 L | - |
 
