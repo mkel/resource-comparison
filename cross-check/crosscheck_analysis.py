@@ -63,8 +63,8 @@ CROSSCHECK_VALUES = {
         "co2e_g": (1015, "EPA: 2311g CO2/L × 8.8L/100km × 5km", "Within 2% of our 996g"),
     },
     "electric_car_5km": {
-        "energy_wh": (1955, "EV Database 15.3kWh/100km + INL 90% charging + IEA 2024 grid PEF 2.3", "WTW primary-energy basis: 0.85kWh from the wall × 2.3 = 1,955Wh"),
-        "co2e_g": (500, "IEA lifecycle: 100-130g/km × 5km", "Our 378g is lower but still within cleaner-grid lifecycle ranges"),
+        "energy_wh": (930, "EPA: 186Wh/km × 5km", "Our 1955Wh is ~2× higher"),
+        "co2e_g": (500, "IEA lifecycle: 100-130g/km × 5km", "Our 378g reasonable for cleaner grids"),
     },
     # Entertainment - manufacturer specs + EPA
     "netflix_movie_2h_wifi_50in_led": {
@@ -77,7 +77,6 @@ CROSSCHECK_VALUES = {
     },
     # Food - Poore & Nemecek 2018 (Science)
     "hamburger_100g_beef_patty": {
-        "water_l": (55, "Mekonnen & Hoekstra 2012 blue water footprint", "Blue-water basis matches the repo freshwater boundary; our 62.28L is close"),
         "co2e_g": (6000, "Poore & Nemecek 2018", "Within range of our 6157g"),
     },
     "hamburger_100g_veggie_patty": {
@@ -85,9 +84,7 @@ CROSSCHECK_VALUES = {
         "water_l": (25, "Poore & Nemecek: tofu", "Very close to our 22.3L"),
     },
     "coffee_1l_black": {
-        "energy_wh": (663.33, "Hasan et al. 2024 coffee CED proxy + LBNL brewing energy", "Conventional coffee CED of 35 MJ/kg green beans plus 80Wh/L brewing gives a lower-bound full-activity proxy; our 1163Wh remains within 2×"),
-        "water_l": (9.5, "Hoekstra & Mekonnen 2012 blue water + brew water", "Blue-water accounting matches the project boundary exactly"),
-        "co2e_g": (720, "Coffee lifecycle review: 12kg CO2e/kg roasted × 60g/L", "Our 755.6g closely matches the lifecycle production estimate plus small brewing emissions"),
+        "energy_wh": (1000, "drip coffee brewing", "Within 800-1500Wh of our 1163Wh"),
     },
 }
 

@@ -1,15 +1,15 @@
 activity,metric,our_value,their_value,pct_diff,source,status,notes
-coffee_1l_black,energy_wh,1163.33,663.33,75.37726320232763,Hasan et al. 2024 coffee CED proxy + LBNL brewing energy,⚠️ MOSTLY VALIDATED,Conventional coffee CED of 35 MJ/kg green beans plus 80Wh/L brewing gives a lower-bound full-activity proxy; our 1163Wh remains within 2×
-coffee_1l_black,water_l,9.5,9.5,0.0,Hoekstra & Mekonnen 2012 blue water + brew water,✅ VALIDATED,Blue-water accounting matches the project boundary exactly
-coffee_1l_black,co2e_g,755.6,720,4.944444444444448,Coffee lifecycle review: 12kg CO2e/kg roasted × 60g/L,✅ VALIDATED,Our 755.6g closely matches the lifecycle production estimate plus small brewing emissions
-electric_car_5km,energy_wh,1955.0,1955,0.0,EV Database 15.3kWh/100km + INL 90% charging + IEA 2024 grid PEF 2.3,✅ VALIDATED,"WTW primary-energy basis: 0.85kWh from the wall × 2.3 = 1,955Wh"
+coffee_1l_black,energy_wh,1163.33,1000,16.33299999999999,drip coffee brewing,✅ VALIDATED,Within 800-1500Wh of our 1163Wh
+coffee_1l_black,water_l,9.5,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
+coffee_1l_black,co2e_g,755.6,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
+electric_car_5km,energy_wh,1955.0,930,110.21505376344085,EPA: 186Wh/km × 5km,✗ NEEDS REVIEW,Our 1955Wh is ~2× higher
 electric_car_5km,water_l,1.07,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
-electric_car_5km,co2e_g,378.25,500,-24.349999999999998,IEA lifecycle: 100-130g/km × 5km,⚠️ MOSTLY VALIDATED,Our 378g is lower but still within cleaner-grid lifecycle ranges
+electric_car_5km,co2e_g,378.25,500,-24.349999999999998,IEA lifecycle: 100-130g/km × 5km,⚠️ MOSTLY VALIDATED,Our 378g reasonable for cleaner grids
 gasoline_car_5km,energy_wh,3921.57,4268,-8.11691658856607,EPA: 8.8L/100km × 5km,✅ VALIDATED,Within 8% of our 3921Wh
 gasoline_car_5km,water_l,1.76,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
 gasoline_car_5km,co2e_g,996.19,1015,-1.8532019704433442,EPA: 2311g CO2/L × 8.8L/100km × 5km,✅ VALIDATED,Within 2% of our 996g
 hamburger_100g_beef_patty,energy_wh,1302.78,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
-hamburger_100g_beef_patty,water_l,62.28,55,13.236363636363638,Mekonnen & Hoekstra 2012 blue water footprint,✅ VALIDATED,Blue-water basis matches the repo freshwater boundary; our 62.28L is close
+hamburger_100g_beef_patty,water_l,62.28,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
 hamburger_100g_beef_patty,co2e_g,6156.75,6000,2.6125,Poore & Nemecek 2018,✅ VALIDATED,Within range of our 6157g
 hamburger_100g_veggie_patty,energy_wh,802.67,N/A,0,No direct source,⚪ NO CROSS-CHECK,No cross-check available
 hamburger_100g_veggie_patty,water_l,22.28,25,-10.879999999999995,Poore & Nemecek: tofu,✅ VALIDATED,Very close to our 22.3L
