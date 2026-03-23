@@ -158,7 +158,20 @@ export function SourceDataTable({ sources, searchQuery }: SourceDataTableProps) 
                 {s.unit_original ? ` ${s.unit_original}` : ''}
               </dd>
               <dt className="text-muted-foreground">Source</dt>
-              <dd>{s.source_title}</dd>
+              <dd>
+                {s.source_locator ? (
+                  <a
+                    href={s.source_locator}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-primary"
+                  >
+                    {s.source_title}
+                  </a>
+                ) : (
+                  s.source_title
+                )}
+              </dd>
               {s.source_author && (
                 <>
                   <dt className="text-muted-foreground">Author</dt>
@@ -207,7 +220,20 @@ export function SourceDataTable({ sources, searchQuery }: SourceDataTableProps) 
                   {s.value_numeric != null ? s.value_numeric : '—'}
                   {s.unit_original ? ` ${s.unit_original}` : ''}
                 </td>
-                <td className="px-3 py-2 text-xs break-words">{s.source_title}</td>
+                <td className="px-3 py-2 text-xs break-words">
+                  {s.source_locator ? (
+                    <a
+                      href={s.source_locator}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-primary"
+                    >
+                      {s.source_title}
+                    </a>
+                  ) : (
+                    s.source_title
+                  )}
+                </td>
                 <td className="px-3 py-2 text-xs">{s.source_year ?? '—'}</td>
                 <td className="px-3 py-2 text-xs">{s.quality_tier}</td>
                 <td className="px-3 py-2 text-xs">{s.used_in_analysis ? 'Yes' : 'No'}</td>
