@@ -24,10 +24,12 @@ Estimate the resource use for each of the following:
 6. Uploading and storing one 30-second 720p video on a social media platform such as TikTok or Instagram for 1 year
 7. Scrolling a social media feed on a phone for 1 hour, effectively watching 54 minutes of streamed video while skipping 180 videos and generating analytics and behavioral tracking data
 8. Driving 5 kilometers in a small 5-seat gasoline car such as a Volkswagen or Toyota class vehicle
-9. Watching a 2-hour movie from Netflix over home WiFi on a 50-inch LED television
-10. Eating one hamburger with a 100 g beef patty (no cheese)
-11. Drinking 1 litre of brewed black coffee (drip/filter method)
-12. Playing 2 hours of online multiplayer gaming on PlayStation 5 on a 50-inch LED screen over home WiFi
+9. Driving 5 kilometers in a small 5-seat battery electric car (Hyundai Ioniq Electric 2022 class)
+10. Watching a 2-hour movie from Netflix over home WiFi on a 50-inch LED television
+11. Eating one hamburger with a 100 g beef patty (no cheese)
+12. Eating one hamburger with a 100 g plant-based patty (Beyond Burger / Impossible Burger class, no cheese)
+13. Drinking 1 litre of brewed black coffee (drip/filter method)
+14. Playing 2 hours of online multiplayer gaming on PlayStation 5 on a 50-inch LED screen over home WiFi
 
 ## Metrics to report
 
@@ -418,7 +420,50 @@ Assume:
 - road construction and maintenance
 - parking infrastructure
 
-## 9) Watching a 2-hour Netflix movie (WiFi + 50-inch LED TV)
+## 9) Driving 5 km in a small battery electric car
+
+### Definition
+Drive 5 kilometers in a small 5-seat battery electric vehicle (BEV), Hyundai Ioniq Electric (2022) class. This is a direct variant of Activity 8 (gasoline car), with the same trip distance, occupancy, and driving conditions but using grid electricity instead of gasoline.
+
+### Functional unit
+One 5 km trip.
+
+### Assumptions
+Use realistic real-world mixed-driving energy consumption, not idealized WLTP test-cycle values.
+
+Assume:
+
+- 1 occupant
+- normal urban and mixed-use driving rather than highway-only best case
+- charging from grid electricity at average grid carbon intensity (consistent with other activities)
+- Level 2 home charger with typical charging efficiency (~90% central)
+
+### Include
+
+- Electricity consumption from the grid for the 5 km trip (at the wall, including charging losses)
+- Well-to-wheel CO2e via grid electricity generation (upstream fuel extraction, power plant combustion, transmission losses — all embedded in grid CO2 intensity factor)
+- Freshwater consumption from electricity generation (via grid water intensity)
+
+### Exclude
+
+- Manufacturing of the car or battery
+- Road construction and maintenance
+- Parking infrastructure
+- Battery degradation or replacement
+- Home charger manufacturing
+
+### Required assumptions resolved
+
+- **Vehicle model class:** Hyundai Ioniq Electric (2022) — 38.3 kWh battery, 100 kW motor. Representative of a small/compact BEV available 2019–2022.
+- **WLTP energy consumption:** 13.8 kWh/100km (official rated).
+- **Real-world energy consumption:** 15.3 kWh/100km (ev-database.org estimate, accounting for climate, driving style, and auxiliary loads). Low: 13.8 kWh/100km (WLTP, best-case). High: 21.9 kWh/100km (cold weather, aggressive driving — worst-case from ev-database range).
+- **Charging efficiency:** Central 90% (Level 2 AC home charger). Low: 92% (high-efficiency charger). High: 85% (older charger or extreme cold).
+- **Grid CO2 and water:** Same global constants as all other electricity-consuming activities (IEA 2024 global average 445 gCO2e/kWh; Meldrum 2013 grid water 1.26 L/kWh).
+- **Comparability with gasoline car:** Same trip distance (5 km), same occupancy (1), same driving conditions (mixed urban/suburban). Only the powertrain and fuel source differ.
+
+---
+
+## 10) Watching a 2-hour Netflix movie (WiFi + 50-inch LED TV)
 
 ### Definition
 A single completed 2-hour movie-streaming session from Netflix, watched on a 50-inch LED smart television using its native Netflix application, over a home WiFi connection.
@@ -485,7 +530,45 @@ One hamburger meal item.
 
 ---
 
-## 11) Drinking 1 litre of black coffee (drip/filter)
+## 12) Eating one hamburger with a 100 g plant-based patty
+
+### Definition
+One hamburger consisting of a 100 g plant-based burger patty (Beyond Burger / Impossible Burger class — pea protein and soy-based), a standard bun, and the same vegetable and condiment components as the beef hamburger (Activity 11). No cheese. This is a direct variant of Activity 11, substituting the beef patty with a nutritionally comparable plant-based patty.
+
+### Functional unit
+One hamburger meal item.
+
+### Include
+
+- Plant-based patty production and processing attributable to the 100 g patty (ingredient cultivation — pea protein, soy protein, canola oil, coconut oil — processing, extrusion, packaging, refrigerated transport)
+- Bun (approximately 50 g): identical to beef burger (wheat cultivation, milling, baking, packaging, transport)
+- Typical vegetable and condiment components (approximately 30 g vegetables + 10 g condiments): identical to beef burger
+- Direct cooking energy (pan-frying or grilling the patty and toasting the bun): identical to beef burger
+- Freshwater consumption across the plant-based patty supply chain (blue water only)
+
+### Exclude
+
+- Cheese (excluded per task specification, consistent with beef burger)
+- Fries, drink, or side items
+- Restaurant building overhead or labor
+- Food waste after serving
+- Plate, tray, or cutlery manufacturing
+
+### Required assumptions resolved
+
+- **Patty type:** Beyond Burger / Impossible Burger class — a commercially available pea-protein and soy-protein based burger patty designed to be nutritionally comparable to ground beef. Key ingredients: pea protein isolate, canola oil, coconut oil, rice protein, flavoring.
+- **Patty weight definition:** 100 g refers to the patty weight as sold (plant-based patties have minimal cooking weight loss compared to beef — ~5–10% vs 25–30% for beef).
+- **Nutritional comparability:** A 100 g Beyond Burger patty provides ~20 g protein, ~14 g fat, 250 kcal — comparable to a 100 g raw beef patty (~20 g protein, ~20 g fat, 254 kcal). Protein content is matched; fat content is slightly lower.
+- **Burger composition:** 100 g plant-based patty + 50 g bun + 30 g vegetables (lettuce, tomato, onion) + 10 g condiments (ketchup, mustard). Identical non-patty components to beef burger.
+- **Cheese:** Excluded, consistent with beef burger.
+- **Cooking energy:** Central 150 Wh (same as beef burger — similar pan-frying or grilling process). Low 100 Wh; High 200 Wh.
+- **Primary source for CO2e:** Beyond Burger 3.0 LCA (Blonk Consultants, 2022, commissioned by Beyond Meat) — 3.8 kg CO2e/kg product (excl. land use change). Cross-checked with Poore & Nemecek 2018 tofu data (3.2 kg CO2e/kg), PMC meat substitutes review (2.19 ± 0.65 kg CO2e/kg average), and UK plant-based burger LCA (Sustainability 2024).
+- **Water:** Soy/pea blue water footprint from Mekonnen & Hoekstra 2012 methodology. Soybeans: ~70 L/kg blue water. For processed plant-based patty (concentration factor ~2×): ~100–200 L/kg product. Central: 150 L/kg → 15 L per 100 g patty.
+- **Energy:** Beyond Burger 3.0 LCA reports 46% less cumulative energy demand than beef (UMich 2018 LCA). Beef: ~40 MJ/kg → plant-based: ~22 MJ/kg. Central: 22 MJ/kg → 611 Wh per 100 g patty.
+
+---
+
+## 13) Drinking 1 litre of black coffee (drip/filter)
 
 ### Definition
 One litre of brewed black filter/drip coffee. No milk, cream, sugar, or sweeteners.
@@ -522,7 +605,7 @@ One litre of brewed black coffee.
 
 ---
 
-## 12) Playing 2 hours of online multiplayer gaming on PlayStation 5
+## 14) Playing 2 hours of online multiplayer gaming on PlayStation 5
 
 ### Definition
 A 2-hour online multiplayer gaming session on a PlayStation 5 console, displayed on a 50-inch LED television, connected via home WiFi.
