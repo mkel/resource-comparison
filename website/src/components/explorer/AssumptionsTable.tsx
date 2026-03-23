@@ -17,7 +17,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'assumption_id', label: 'ID' },
   { key: 'activity_id', label: 'Activity' },
   { key: 'assumption_name', label: 'Name' },
-  { key: 'uncertainty_impact', label: 'Impact' },
+  { key: 'uncertainty_impact', label: 'Uncertainty' },
 ]
 
 interface SortState {
@@ -173,7 +173,7 @@ export function AssumptionsTable({ assumptions, searchQuery }: AssumptionsTableP
               >
                 Value
               </th>
-              <Th col="uncertainty_impact" label="Impact" className="w-[10%]" />
+              <Th col="uncertainty_impact" label="Uncertainty Impact" className="w-[10%]" />
               <th
                 scope="col"
                 className="w-[35%] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
