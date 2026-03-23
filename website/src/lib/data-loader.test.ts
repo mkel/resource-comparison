@@ -111,6 +111,7 @@ function makeResponses(
       'source_data.csv': rowsToCsv(SOURCE_HEADERS, sources),
       'assumptions.csv': rowsToCsv(ASSUMPTION_HEADERS, assumptions),
       '01_scope_and_assumptions.md': '# Scope\n\nSome content.',
+      'report.md': '# Report\n\nSome report content.',
     }
     if (name && fileMap[name] !== undefined) {
       return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(fileMap[name]) })
@@ -143,6 +144,7 @@ describe('loadAppData', () => {
     expect(data.sources).toHaveLength(1)
     expect(data.assumptions).toHaveLength(1)
     expect(data.scopeDoc).toContain('# Scope')
+    expect(data.reportDoc).toContain('# Report')
   })
 
   it('skips malformed result rows and warns', async () => {
