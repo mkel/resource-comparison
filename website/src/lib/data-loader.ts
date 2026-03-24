@@ -24,7 +24,8 @@ export class DataLoadError extends Error {
 }
 
 function dataUrl(filename: string): string {
-  return `${import.meta.env.BASE_URL}data/${filename}`
+  const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
+  return `${base}data/${filename}`
 }
 
 async function fetchCsv(filename: string): Promise<string> {
