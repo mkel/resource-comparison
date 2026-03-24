@@ -197,7 +197,7 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
             }
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} />
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
           <Bar
             dataKey="central"
             isAnimationActive={false}
