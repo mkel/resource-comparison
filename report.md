@@ -95,27 +95,27 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 
 | Activity | Low | Central | High | Confidence |
 |----------|----:|--------:|-----:|:----------:|
-| LLM light/medium (1 h session) | 4.2 | **11.5** | 36.7 | medium |
-| LLM flagship/reasoning (1 h session) | 50.2 | **177.2** | 530.2 | low |
-| Image generation 2K | 0.82 | **2.05** | 6.65 | low |
-| Video generation 5 s 720p | 24.6 | **51.7** | 245.2 | low |
-| Upload 10 images 2K (1 yr) | 0.26 | **0.68** | 2.06 | medium |
-| Upload video 30 s (1 yr) | 2.85 | **8.77** | 37.3 | medium |
-| Feed scroll 1 h | 5.24 | **21.2** | 150.2 | low |
+| LLM light/medium (1 h session) | 3.7 | **7.9** | 35.8 | medium |
+| LLM flagship/reasoning (1 h session) | 88.8 | **122.9** | 659.9 | low |
+| Image generation 2K | 0.97 | **2.57** | 9.68 | low |
+| Video generation 5 s 720p | 28.9 | **64.9** | 356.7 | low |
+| Upload 10 images 2K (1 yr) | 0.28 | **0.75** | 2.35 | medium |
+| Upload video 30 s (1 yr) | 3.38 | **10.82** | 46.7 | medium |
+| Feed scroll 1 h | 5.63 | **24.8** | 210.2 | low |
 | Gasoline car 5 km | 841 | **996** | 1,227 | high |
 | Electric car 5 km | 276 | **378** | 709 | medium |
-| Netflix movie 2 h | 59.2 | **123.7** | 412.0 | medium |
+| Netflix movie 2 h | 59.6 | **124.9** | 416.0 | medium |
 | Hamburger 100 g beef patty | 3,127 | **6,157** | 8,200 | medium |
 | Hamburger 100 g veggie patty | 277 | **537** | 900 | medium |
 | Coffee 1 L black | 422 | **756** | 1,266 | medium |
-| PS5 gaming 2 h | 114.6 | **208.3** | 416.4 | medium |
+| PS5 gaming 2 h | 115.1 | **210.7** | 423.2 | medium |
 
 ### Energy (Wh)
 
 | Activity | Low | Central | High | Confidence |
 |----------|----:|--------:|-----:|:----------:|
-| LLM light/medium (1 h session) | 11.5 | **25.9** | 66.7 | medium |
-| LLM flagship/reasoning (1 h session) | 136.4 | **398.3** | 964.1 | medium |
+| LLM light/medium (1 h session) | 8.6 | **14.2** | 44.8 | medium |
+| LLM flagship/reasoning (1 h session) | 204.9 | **220.2** | 824.9 | medium |
 | Image generation 2K | 2.23 | **4.60** | 12.1 | low |
 | Video generation 5 s 720p | 66.7 | **116.3** | 445.9 | low |
 | Upload 10 images 2K (1 yr) | 0.70 | **1.53** | 3.75 | medium |
@@ -133,8 +133,8 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 
 | Activity | Low | Central | High | Confidence |
 |----------|----:|--------:|-----:|:----------:|
-| LLM light/medium (1 h session) | 0.011 | **0.039** | 0.236 | low |
-| LLM flagship/reasoning (1 h session) | 0.131 | **0.606** | 3.237 | low |
+| LLM light/medium (1 h session) | 0.008 | **0.022** | 0.150 | low |
+| LLM flagship/reasoning (1 h session) | 0.197 | **0.335** | 2.769 | low |
 | Image generation 2K | 0.002 | **0.007** | 0.041 | low |
 | Video generation 5 s 720p | 0.064 | **0.177** | 1.497 | low |
 | Upload 10 images 2K (1 yr) | 0.001 | **0.002** | 0.009 | low |
@@ -143,42 +143,42 @@ Excluded (by design): device manufacturing, corporate overhead, fuel retail infr
 | Gasoline car 5 km | 1.05 | **1.76** | 2.48 | medium |
 | Electric car 5 km | 0.60 | **1.07** | 3.22 | medium |
 | Netflix movie 2 h | 0.13 | **0.35** | 1.87 | low |
-| Hamburger 100 g beef patty | 46.7 | **62.3** | 77.8 | medium |
-| Hamburger 100 g veggie patty | 11.7 | **22.3** | 32.8 | medium |
-| Coffee 1 L black | 3.6 | **9.5** | 16.1 | medium |
+| Hamburger 100 g beef patty | 49.3 | **64.9** | 80.7 | medium |
+| Hamburger 100 g veggie patty | 14.3 | **24.9** | 35.7 | medium |
+| Coffee 1 L black | 3.6 | **9.6** | 16.4 | medium |
 | PS5 gaming 2 h | 0.25 | **0.59** | 1.89 | low |
 
 ---
 
 ## Per-Activity Discussion
 
-### LLM Light/Medium Chat — 1-Hour Session (11.5 g CO₂e central)
+### LLM Light/Medium Chat — 1-Hour Session (7.9 g CO₂e central)
 
-A 1-hour session with a lightweight model (GPT-4.1 nano class) — defined as 60 messages (30 user + 30 assistant turns) and 12 web-search tool calls — uses approximately 25.9 Wh and emits ~11.5 g CO₂e. This is 8–9× the 10-message baseline (not 6×) because context growth across 30 assistant turns adds KV-cache memory bandwidth overhead (~20% central), and 12 web-search tool calls inject substantially more context (~12,000 tokens total) than the old 2-call baseline. The energy model scales from Jegham 2025 nano calibration (0.42 Wh/short-prompt), adjusted for longer output per turn (400 vs 300 tokens) and the context overhead factor. Confidence is medium: the per-turn energy is anchored to a direct 2025 benchmark, but context overhead for API-served models depends on serving system implementation.
+A 1-hour session with a lightweight model (GPT-4.1 nano class) — defined as 60 messages (30 user + 30 assistant turns) and 12 web-search tool calls — uses approximately 14.2 Wh and emits ~7.9 g CO₂e. This is 8–9× the 10-message baseline (not 6×) because context growth across 30 assistant turns adds KV-cache memory bandwidth overhead (~20% central), and 12 web-search tool calls inject substantially more context (~12,000 tokens total) than the old 2-call baseline. The energy model scales from Jegham 2025 nano calibration (0.42 Wh/short-prompt), adjusted for longer output per turn (400 vs 300 tokens) and the context overhead factor. Confidence is medium: the per-turn energy is anchored to a direct 2025 benchmark, but context overhead for API-served models depends on serving system implementation.
 
-### LLM Flagship/Reasoning Chat — 1-Hour Session (177.2 g CO₂e central)
+### LLM Flagship/Reasoning Chat — 1-Hour Session (122.9 g CO₂e central)
 
-A 1-hour extended-reasoning session with a flagship model (o3 / Claude Sonnet 4 class) is estimated at ~398.3 Wh and 177.2 g CO₂e. This is 15× a 1-hour light session and 7–8× the 10-message flagship baseline. The non-linearity is larger than for the light model: reasoning chains at later turns must attend over the full accumulated context, and accumulated problem complexity may trigger longer thinking chains. The context overhead factor is 1.3× central (vs 1.2× for the light model). The range remains wide (50–530 g CO₂e, ~11× span) because extended reasoning compute intensity is not publicly disclosed. Energy data is sourced from Jegham 2025 v6 (o3, o4-mini) and v1 (GPT-4.5), corroborated by URI GPT-5 estimates. A 1-hour flagship session now exceeds a 2-hour Netflix movie and approaches a 2-hour PS5 session in CO₂e footprint. Energy confidence is medium (anchored to multiple 2025 benchmarks); CO₂e confidence is low due to the grid intensity multiplier widening the range.
+A 1-hour extended-reasoning session with a flagship model (o3 / Claude Sonnet 4 class) is estimated at ~220.2 Wh and 122.9 g CO₂e. This is ~16× a 1-hour light session and 7–8× the 10-message flagship baseline. The non-linearity is larger than for the light model: reasoning chains at later turns must attend over the full accumulated context, and accumulated problem complexity may trigger longer thinking chains. The context overhead factor is 1.3× central (vs 1.2× for the light model). The range remains wide (89–660 g CO₂e, ~7× span) because extended reasoning compute intensity is not publicly disclosed. Energy data is sourced from Jegham 2025 v6 (o3, o4-mini) and v1 (GPT-4.5), corroborated by URI GPT-5 estimates. A 1-hour flagship session is comparable to a 2-hour Netflix movie in CO₂e footprint and roughly half a 2-hour PS5 session. Energy confidence is medium (anchored to multiple 2025 benchmarks); CO₂e confidence is low due to the grid intensity multiplier widening the range.
 
-### Image Generation 2K (2.05 g CO₂e central)
+### Image Generation 2K (2.57 g CO₂e central)
 
-A single 2K AI image costs ~4.6 Wh and 2.05 g CO₂e. The base estimate uses open-source diffusion model benchmarks (Luccioni 2023, Hidden Cost 2025), with a 2.5× resolution scaling for 2K vs 1024px. Commercial generators are not directly measured; SDXL/FLUX.1 serve as proxies. The ~8× low-to-high range reflects resolution scaling uncertainty and the open-source/commercial gap.
+A single 2K AI image costs ~4.6 Wh and 2.57 g CO₂e. The base estimate uses open-source diffusion model benchmarks (Luccioni 2023, Hidden Cost 2025), with a 2.5× resolution scaling for 2K vs 1024px. Commercial generators are not directly measured; SDXL/FLUX.1 serve as proxies. The ~10× low-to-high range reflects resolution scaling uncertainty and the open-source/commercial gap.
 
-### Video Generation 5 s 720p (51.7 g CO₂e central)
+### Video Generation 5 s 720p (64.9 g CO₂e central)
 
-Video generation retains high uncertainty (~10× span for CO₂e, improved from the previous ~53× span). The central estimate of ~116.3 Wh and 51.7 g CO₂e derives from Open-Sora 2.0 benchmarks scaled by a commercial quality multiplier. The narrower range reflects improved calibration against additional benchmarks, though no commercial frontier model discloses compute requirements. Confidence has improved from very low to low.
+Video generation retains high uncertainty (~12× span for CO₂e, improved from the previous ~53× span). The central estimate of ~116.3 Wh and 64.9 g CO₂e derives from Open-Sora 2.0 benchmarks scaled by a commercial quality multiplier. The narrower range reflects improved calibration against additional benchmarks, though no commercial frontier model discloses compute requirements. Confidence has improved from very low to low.
 
-### Social Upload — 10 Images 2K, 1 Year (0.68 g CO₂e central)
+### Social Upload — 10 Images 2K, 1 Year (0.75 g CO₂e central)
 
-Uploading and storing 10 separate 2K images for one year costs approximately 1.53 Wh and 0.68 g CO₂e. Each image is processed independently through the same pipeline (upload transmission, 5 derivative versions, moderation, 3-region CDN storage). A small shared session overhead (0.05 Wh) accounts for the only sub-linear component — it is <3% of total and does not materially affect results. Scaling from the single-image case is approximately linear (10×). Even at 10 images, the footprint is small compared to a single 1-hour LLM session.
+Uploading and storing 10 separate 2K images for one year costs approximately 1.53 Wh and 0.75 g CO₂e. Each image is processed independently through the same pipeline (upload transmission, 5 derivative versions, moderation, 3-region CDN storage). A small shared session overhead (0.05 Wh) accounts for the only sub-linear component — it is <3% of total and does not materially affect results. Scaling from the single-image case is approximately linear (10×). Even at 10 images, the footprint is small compared to a single 1-hour LLM session.
 
-### Social Upload — Video 30 s 720p, 1 Year (8.77 g CO₂e central)
+### Social Upload — Video 30 s 720p, 1 Year (10.82 g CO₂e central)
 
-A 30-second video upload and 1-year storage costs approximately 19.7 Wh and 8.77 g CO₂e. Upload network transmission, transcoding (fixed per-upload overhead + duration-proportional for 4 profiles × 30s), and storage (across 3 CDN regions) are the major components. The fixed per-upload overhead (~7% of total) is explicitly separated from duration-proportional costs.
+A 30-second video upload and 1-year storage costs approximately 19.7 Wh and 10.82 g CO₂e. Upload network transmission, transcoding (fixed per-upload overhead + duration-proportional for 4 profiles × 30s), and storage (across 3 CDN regions) are the major components. The fixed per-upload overhead (~7% of total) is explicitly separated from duration-proportional costs.
 
-### Social Media Feed Scroll, 1 Hour (21.2 g CO₂e central)
+### Social Media Feed Scroll, 1 Hour (24.8 g CO₂e central)
 
-A 1-hour social feed session — defined as 54 minutes of video playback plus 180 skipped videos (0.90 GB total data) — uses approximately 47.7 Wh and 21.2 g CO₂e. Components: device power (~3%), network transmission (~44%), and data-centre delivery plus recommendation/ad-tech overhead (~53%). The result is ≈6× the 10-minute estimate, consistent with near-linear scaling. The dominant uncertainty is the ad-tech multiplier (1.2–3.0×), which drives the ~29× span ratio (5.2–150 g CO₂e). A 1-hour social feed session has a CO₂e footprint roughly double a 1-hour light LLM session (~11.5 g), but with much wider uncertainty.
+A 1-hour social feed session — defined as 54 minutes of video playback plus 180 skipped videos (0.90 GB total data) — uses approximately 47.7 Wh and 24.8 g CO₂e. Components: device power (~3%), network transmission (~44%), and data-centre delivery plus recommendation/ad-tech overhead (~53%). The result is ≈6× the 10-minute estimate, consistent with near-linear scaling. The dominant uncertainty is the ad-tech multiplier (1.2–3.0×), which drives the ~37× span ratio (5.6–210 g CO₂e). A 1-hour social feed session has a CO₂e footprint about 3× a 1-hour light LLM session (~7.9 g), but with much wider uncertainty.
 
 ### Gasoline Car Trip, 5 km (996 g CO₂e central)
 
@@ -188,25 +188,25 @@ The gasoline car trip dominates digital activities by 1–2 orders of magnitude:
 
 A 5 km trip in a small battery electric vehicle (Hyundai Ioniq Electric class) draws ~0.85 kWh from the wall (including 90% charging efficiency), yielding 378 g CO₂e at global average grid intensity and 1,955 Wh primary energy. The electric car emits **62% less CO₂e** than the gasoline equivalent at central estimates, though the gap narrows on coal-heavy grids (709 vs 1,227 g CO₂e at high) and widens on cleaner grids. Primary energy is calculated via grid primary energy factor (2.3 central, derived from IEA 2024 global generation mix). Freshwater consumption (1.07 L central) is comparable to the gasoline car (1.76 L) — both dominated by upstream resource extraction. Confidence is medium: real-world EV consumption data is well-established, but grid mix sensitivity dominates the range.
 
-### Netflix Movie, 2 h (123.7 g CO₂e central)
+### Netflix Movie, 2 h (124.9 g CO₂e central)
 
-A 2-hour movie at 1080p: ~278 Wh and 123.7 g CO₂e. Display dominates (~65%), with network (~29%) and Netflix backend (~3%) as secondary. A 1-hour LLM flagship session (177 g CO₂e central) now exceeds a 2-hour Netflix movie in expected CO₂e footprint, illustrating the compute intensity of reasoning-heavy AI.
+A 2-hour movie at 1080p: ~278 Wh and 124.9 g CO₂e. Display dominates (~65%), with network (~29%) and Netflix backend (~3%) as secondary. A 1-hour LLM flagship session (123 g CO₂e central) is now comparable to a 2-hour Netflix movie in expected CO₂e footprint, illustrating the compute intensity of reasoning-heavy AI.
 
 ### Hamburger, 100 g Beef Patty (6,157 g CO₂e central)
 
-A single beef hamburger remains the most CO₂e-intensive activity in the comparison: 6,157 g CO₂e, driven almost entirely by beef production (Poore & Nemecek 2018: ~60 kg CO₂e/kg, giving ~6,000 g for the 100 g patty). The freshwater footprint (~62.3 L blue water) is also very large. This activity dominates all others by 1–3 orders of magnitude in CO₂e.
+A single beef hamburger remains the most CO₂e-intensive activity in the comparison: 6,157 g CO₂e, driven almost entirely by beef production (Poore & Nemecek 2018: ~60 kg CO₂e/kg, giving ~6,000 g for the 100 g patty). The freshwater footprint (~64.9 L blue water) is also very large. This activity dominates all others by 1–3 orders of magnitude in CO₂e.
 
 ### Hamburger, 100 g Plant-Based Patty (537 g CO₂e central)
 
-A plant-based hamburger (Beyond Burger / Impossible Burger class) using the same bun, vegetables, and condiments as the beef variant emits ~537 g CO₂e — **91% less** than the beef hamburger at central estimates. The patty CO₂e is anchored to the Beyond Burger 3.0 LCA (Blonk Consultants 2022: 3.8 kg CO₂e/kg) and cross-checked against Smetana 2023 meta-analysis of meat substitutes (~2.19 kg CO₂e/kg) and Poore & Nemecek tofu data. Energy (~803 Wh) is ~62% of beef (University of Michigan 2018 LCA: 54% of beef energy), reflecting that plant-based processing is energy-intensive despite the dramatic GHG reduction. Freshwater (~22.3 L) is ~64% less than beef, driven by lower irrigation requirements for soy/pea protein vs cattle feed. The range (277–900 g CO₂e, ~3.2× span) is moderate, with the low end representing efficient soy-based products and the high end reflecting heavily processed formulations. Confidence is medium.
+A plant-based hamburger (Beyond Burger / Impossible Burger class) using the same bun, vegetables, and condiments as the beef variant emits ~537 g CO₂e — **91% less** than the beef hamburger at central estimates. The patty CO₂e is anchored to the Beyond Burger 3.0 LCA (Blonk Consultants 2022: 3.8 kg CO₂e/kg) and cross-checked against Smetana 2023 meta-analysis of meat substitutes (~2.19 kg CO₂e/kg) and Poore & Nemecek tofu data. Energy (~803 Wh) is ~62% of beef (University of Michigan 2018 LCA: 54% of beef energy), reflecting that plant-based processing is energy-intensive despite the dramatic GHG reduction. Freshwater (~24.9 L) is ~62% less than beef, driven by lower irrigation requirements for soy/pea protein vs cattle feed. The range (277–900 g CO₂e, ~3.2× span) is moderate, with the low end representing efficient soy-based products and the high end reflecting heavily processed formulations. Confidence is medium.
 
 ### Coffee, 1 L Black Drip (756 g CO₂e central)
 
-~756 g CO₂e and 9.5 L freshwater central. Coffee cultivation dominates (95% of CO₂e). The range is 3.0× (422–1,266 g), reflecting variation in origin and processing.
+~756 g CO₂e and 9.6 L freshwater central. Coffee cultivation dominates (95% of CO₂e). The range is 3.0× (422–1,266 g), reflecting variation in origin and processing.
 
-### PS5 Online Multiplayer Gaming, 2 h (208.3 g CO₂e central)
+### PS5 Online Multiplayer Gaming, 2 h (210.7 g CO₂e central)
 
-~468 Wh and 208.3 g CO₂e. Console power (~51%) and display (~43%) dominate. A 1-hour flagship LLM session (177 g CO₂e) now approaches a 2-hour PS5 session in footprint, highlighting that intensive AI use is in the same ballpark as major consumer electronics use.
+~468 Wh and 210.7 g CO₂e. Console power (~51%) and display (~43%) dominate. A 1-hour flagship LLM session (123 g CO₂e) is roughly half a 2-hour PS5 session in footprint, highlighting that intensive AI use is approaching the same ballpark as major consumer electronics use.
 
 ---
 
@@ -220,43 +220,43 @@ Gasoline car 5 km        ██████████████████�
 Coffee 1 L               ██████████████████████████████  756 g
 Veggie hamburger         ████████████████  537 g
 Electric car 5 km        ████████████  378 g
-PS5 gaming 2 h           ████████  208 g
-LLM flagship 1 h         ██████  177 g
-Netflix movie 2 h        █████  124 g
-Video gen 5 s            ██  52 g
-Feed scroll 1 h          █  21 g
-LLM light 1 h            ▌  12 g
-Upload video 30 s 1yr    ▎  8.8 g
-Image gen 2K             ▎  2.0 g
-Upload 10 images 1yr     ·  0.7 g
+PS5 gaming 2 h           ████████  211 g
+Netflix movie 2 h        █████  125 g
+LLM flagship 1 h         █████  123 g
+Video gen 5 s            ██  65 g
+Feed scroll 1 h          █  25 g
+Upload video 30 s 1yr    ▌  10.8 g
+LLM light 1 h            ▎  7.9 g
+Image gen 2K             ▎  2.6 g
+Upload 10 images 1yr     ·  0.75 g
 ```
 
 Food activities and driving dominate all digital activities by 1–3 orders of magnitude in CO₂e. A single beef hamburger emits more CO₂e than approximately:
-- 535 1-hour light LLM sessions
-- 35 1-hour flagship LLM sessions
-- 3,003 AI-generated 2K images
-- 119 AI-generated 5 s videos (at central estimate)
-- 290 1-hour social feed sessions
-- 50 2-hour Netflix movies
+- 779 1-hour light LLM sessions
+- 50 1-hour flagship LLM sessions
+- 2,396 AI-generated 2K images
+- 95 AI-generated 5 s videos (at central estimate)
+- 248 1-hour social feed sessions
+- 49 2-hour Netflix movies
 - 6 gasoline car trips (5 km)
 - 16 electric car trips (5 km)
 - 11 veggie hamburgers
 
 ### Cross-category comparisons
 
-**LLM vs. other digital activities:** A 1-hour flagship reasoning session (177 g CO₂e) now exceeds a 2-hour Netflix movie (124 g CO₂e) and approaches a 2-hour PS5 gaming session (208 g CO₂e). This makes the compute intensity of frontier AI visible at a session scale that is comparable to familiar entertainment activities. The light model (11.5 g CO₂e per hour) is much cheaper and comparable to a 1-hour social feed session (21.2 g CO₂e).
+**LLM vs. other digital activities:** A 1-hour flagship reasoning session (123 g CO₂e) is comparable to a 2-hour Netflix movie (125 g CO₂e) and roughly half a 2-hour PS5 gaming session (211 g CO₂e). This makes the compute intensity of frontier AI visible at a session scale that is comparable to familiar entertainment activities. The light model (7.9 g CO₂e per hour) is much cheaper — roughly a third of a 1-hour social feed session (24.8 g CO₂e).
 
-**Social feed vs. LLM:** A 1-hour social feed session (21.2 g CO₂e) is ~1.8× more carbon-intensive than a 1-hour light LLM session (11.5 g CO₂e) at central estimates, but the ranges overlap substantially. The social feed uncertainty is larger (~29× span vs ~9× for light LLM) because ad-tech inference overhead is a major poorly-constrained component.
+**Social feed vs. LLM:** A 1-hour social feed session (24.8 g CO₂e) is ~3× more carbon-intensive than a 1-hour light LLM session (7.9 g CO₂e) at central estimates, but the ranges overlap substantially. The social feed uncertainty is larger (~37× span vs ~10× for light LLM) because ad-tech inference overhead is a major poorly-constrained component.
 
 **Gasoline vs. electric car:** The electric car (378 g CO₂e) emits 62% less than gasoline (996 g) at central estimates. On a coal-heavy grid (high scenario), the electric car still saves 42% (709 vs 1,227 g). The gasoline car's advantage narrows to just 2× over the electric at the high grid intensity — both dominated by physical-world energy inputs rather than digital overhead.
 
 **Beef vs. plant-based hamburger:** Switching from a beef patty (6,157 g CO₂e) to a plant-based patty (537 g CO₂e) reduces CO₂e by 91%, water by 64%, and energy by 38%. The veggie hamburger falls between the electric car (378 g) and coffee (756 g) in scale — still a high-impact food item, but an order of magnitude below beef.
 
-**Upload activities at session scale:** Uploading 10 images (0.68 g CO₂e) or a 30-second video (8.77 g CO₂e) remains low relative to the consumption activities. Both are negligible relative to food or driving.
+**Upload activities at session scale:** Uploading 10 images (0.75 g CO₂e) or a 30-second video (10.82 g CO₂e) remains low relative to the consumption activities. Both are negligible relative to food or driving.
 
-**Food vs. digital:** The beef hamburger (6,157 g CO₂e) exceeds a 1-hour flagship LLM session + a 2-hour Netflix movie + a 2-hour PS5 session combined (~509 g CO₂e) by more than 12×. Coffee (756 g CO₂e) exceeds a 1-hour flagship LLM session (177 g CO₂e) by more than 4×.
+**Food vs. digital:** The beef hamburger (6,157 g CO₂e) exceeds a 1-hour flagship LLM session + a 2-hour Netflix movie + a 2-hour PS5 session combined (~459 g CO₂e) by more than 13×. Coffee (756 g CO₂e) exceeds a 1-hour flagship LLM session (123 g CO₂e) by more than 6×.
 
-**Water footprint cross-category:** Food activities dominate water use. The beef hamburger (~62 L) uses 35× more blue water than driving 5 km (gasoline), and roughly 177× more than a 2-hour Netflix movie. The veggie hamburger (~22 L) is still the second-largest water user. All digital activities consume well under 4 L of freshwater.
+**Water footprint cross-category:** Food activities dominate water use. The beef hamburger (~65 L) uses 37× more blue water than driving 5 km (gasoline), and roughly 185× more than a 2-hour Netflix movie. The veggie hamburger (~25 L) is still the second-largest water user. All digital activities consume well under 4 L of freshwater.
 
 ### What dominates each activity
 
@@ -303,7 +303,7 @@ Food activities and driving dominate all digital activities by 1–3 orders of m
 
 **Video generation:** No direct energy measurement exists for commercial frontier models. All estimates derive from open-source proxies (Open-Sora 2.0) scaled by an assumed quality multiplier. The ~10× CO₂e span reflects genuine ignorance, not parameter uncertainty. Confidence has improved from very low to low with additional benchmarks.
 
-**LLM flagship inference:** Extended reasoning compute is not publicly disclosed. The per-turn energy range is anchored by Jegham 2025 measurements for nano (0.42 Wh) and o3 (33+ Wh) endpoints, corroborated by URI GPT-5 estimates. The context overhead factor (1.15–1.50×) adds further uncertainty at session scale. The 1-hour flagship CO₂e range (50–530 g) is ~11× wide.
+**LLM flagship inference:** Extended reasoning compute is not publicly disclosed. The per-turn energy range is anchored by Jegham 2025 measurements for nano (0.42 Wh) and o3 (33+ Wh) endpoints, corroborated by URI GPT-5 estimates. The context overhead factor (1.15–1.50×) adds further uncertainty at session scale. The 1-hour flagship CO₂e range (89–660 g) is ~7× wide.
 
 **LLM context overhead modeling:** The KV-cache memory bandwidth overhead assumption (1.1–1.3× for light; 1.15–1.50× for flagship) is an informed engineering estimate. Different serving systems (vLLM, TRT-LLM, custom serving) optimise differently; the actual overhead is serving-implementation-dependent and not publicly measured for commercial API endpoints.
 
