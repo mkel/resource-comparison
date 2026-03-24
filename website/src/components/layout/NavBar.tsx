@@ -2,6 +2,7 @@ import { useAppStore } from '@/store/app-store'
 import type { ActiveView } from '@/types'
 import { cn } from '@/lib/utils'
 import { BarChart3, Database, FileText } from 'lucide-react'
+import githubLogo from '@/assets/GitHub_Invertocat_White.svg'
 
 const NAV_ITEMS: { view: ActiveView; label: string; icon: React.ReactNode }[] = [
   { view: 'chart', label: 'Compare', icon: <BarChart3 className="h-4 w-4" aria-hidden="true" /> },
@@ -23,6 +24,15 @@ export function NavBar() {
           </span>
         </div>
 
+        <a
+            href="https://github.com/mkel/resource-comparison"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <img src={githubLogo} alt="" className="h-5 w-5" aria-hidden="true" />
+        </a>
         <nav aria-label="Main navigation">
           <ul className="flex items-center gap-1" role="list">
             {NAV_ITEMS.map((item) => {
