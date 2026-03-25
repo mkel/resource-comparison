@@ -12,13 +12,20 @@ Thought for 23m 18s
 
 I used your scope file as the controlling assumptions document and built a reusable notebook plus exported data and linear-scale graphs.
 
-Files:
+## Files
+
 [Notebook with formulas and assumptions](resource_use_estimates_energy_water.ipynb)
+
 [CSV results](resource_use_estimates_energy_water.csv)
-[Energy graph, all activities](energy_graph_all_activities.png)
-[Freshwater graph, all activities](freshwater_graph_all_activities.png)
-[Energy graph, digital only](energy_graph_digital_only.png)
-[Freshwater graph, digital only](freshwater_graph_digital_only.png)
+
+![Energy graph, all activities](energy_comparison_linear.png)
+
+![Freshwater graph, all activities](freshwater_comparison_linear.png)
+
+![Energy graph, digital only](digital_energy_comparison_linear.png)
+
+![Freshwater graph, digital only](digital_freshwater_comparison_linear.png)
+
 
 For the AI items, I did not pretend to know unpublished 2026 provider internals. I used the latest public per-query / per-task benchmarks I could find as proxies, then scaled them to your workload definition. For uploads and social-feed backend overhead, public data are much weaker, so those are explicit interpolations with wider ranges.
 
