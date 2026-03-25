@@ -112,6 +112,8 @@ function makeResponses(
       'assumptions.csv': rowsToCsv(ASSUMPTION_HEADERS, assumptions),
       '01_scope_and_assumptions.md': '# Scope\n\nSome content.',
       'report.md': '# Report\n\nSome report content.',
+      'cross-check-analysis.md': '# Cross-check Analysis\n\nSome content.',
+      'cross-check-response.md': '# Cross-check Response\n\nSome content.',
     }
     if (name && fileMap[name] !== undefined) {
       return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(fileMap[name]) })
