@@ -30,63 +30,71 @@ I used your scope file as the controlling assumptions document and built a reusa
 For the AI items, I did not pretend to know unpublished 2026 provider internals. I used the latest public per-query / per-task benchmarks I could find as proxies, then scaled them to your workload definition. For uploads and social-feed backend overhead, public data are much weaker, so those are explicit interpolations with wider ranges.
 
 ## Central estimates
- 	Activity	Energy	Freshwater
-1	1h lightweight LLM chat session	66 Wh	0.137 L
-2	1h flagship / high-effort LLM chat session	225 Wh	0.878 L
-3	Generate one 2K image	3.5 Wh	0.016 L
-4	Generate one 5s 720p video	150 Wh	0.698 L
-5	Upload + store 10 separate 2K images for 1 year	3.0 Wh	0.004 L
-6	Upload + store one 30s 720p video for 1 year	9.4 Wh	0.012 L
-7	Scroll a social feed on phone for 1 hour	28.5 Wh	0.036 L
-8	Drive 5 km in a small gasoline car	2800 Wh	0.600 L
-9	Drive 5 km in a small BEV	850 Wh	1.071 L
-10	Watch a 2h Netflix movie on 50" LED TV	388 Wh	0.489 L
-11	Eat one beef burger, 100 g patty	3198 Wh	208.973 L
-12	Eat one plant-based burger, 100 g patty	1895 Wh	29.938 L
-13	Drink 1 litre of brewed black coffee	730 Wh	9.500 L
-14	Play 2h online multiplayer gaming on PS5 + 50" LED TV	484 Wh	0.610 L
+
+| # | Activity | Energy | Freshwater |
+|---|----------|--------|------------|
+| 1 | 1h lightweight LLM chat session | 66 Wh | 0.137 L |
+| 2 | 1h flagship / high-effort LLM chat session | 225 Wh | 0.878 L |
+| 3 | Generate one 2K image | 3.5 Wh | 0.016 L |
+| 4 | Generate one 5s 720p video | 150 Wh | 0.698 L |
+| 5 | Upload + store 10 separate 2K images for 1 year | 3.0 Wh | 0.004 L |
+| 6 | Upload + store one 30s 720p video for 1 year | 9.4 Wh | 0.012 L |
+| 7 | Scroll a social feed on phone for 1 hour | 28.5 Wh | 0.036 L |
+| 8 | Drive 5 km in a small gasoline car | 2800 Wh | 0.600 L |
+| 9 | Drive 5 km in a small BEV | 850 Wh | 1.071 L |
+| 10 | Watch a 2h Netflix movie on 50" LED TV | 388 Wh | 0.489 L |
+| 11 | Eat one beef burger, 100 g patty | 3198 Wh | 208.973 L |
+| 12 | Eat one plant-based burger, 100 g patty | 1895 Wh | 29.938 L |
+| 13 | Drink 1 litre of brewed black coffee | 730 Wh | 9.500 L |
+| 14 | Play 2h online multiplayer gaming on PS5 + 50" LED TV | 484 Wh | 0.610 L |
 
 ## Plausible ranges
- 	Energy range	Freshwater range
-1	45–90 Wh	0.08–0.20 L
-2	140–350 Wh	0.55–1.40 L
-3	1.7–8.0 Wh	0.008–0.037 L
-4	80–320 Wh	0.372–1.488 L
-5	1.5–7.0 Wh	0.002–0.009 L
-6	5–25 Wh	0.006–0.032 L
-7	20–60 Wh	0.025–0.076 L
-8	2230–3570 Wh	0.42–0.87 L
-9	750–1290 Wh	0.945–1.625 L
-10	235–725 Wh	0.296–0.913 L
-11	2600–4200 Wh	170–260 L
-12	1500–2500 Wh	20–45 L
-13	500–1500 Wh	4.1–13.1 L
-14	340–730 Wh	0.428–0.920 L
+
+| # | Energy range | Freshwater range |
+|---|--------------|------------------|
+| 1 | 45–90 Wh | 0.08–0.20 L |
+| 2 | 140–350 Wh | 0.55–1.40 L |
+| 3 | 1.7–8.0 Wh | 0.008–0.037 L |
+| 4 | 80–320 Wh | 0.372–1.488 L |
+| 5 | 1.5–7.0 Wh | 0.002–0.009 L |
+| 6 | 5–25 Wh | 0.006–0.032 L |
+| 7 | 20–60 Wh | 0.025–0.076 L |
+| 8 | 2230–3570 Wh | 0.42–0.87 L |
+| 9 | 750–1290 Wh | 0.945–1.625 L |
+| 10 | 235–725 Wh | 0.296–0.913 L |
+| 11 | 2600–4200 Wh | 170–260 L |
+| 12 | 1500–2500 Wh | 20–45 L |
+| 13 | 500–1500 Wh | 4.1–13.1 L |
+| 14 | 340–730 Wh | 0.428–0.920 L |
 
 What stands out:
 
 On energy, the biggest items in this set are the beef burger, 5 km gasoline trip, and plant-based burger. The BEV trip, coffee litre, gaming session, and 2-hour Netflix session form the next tier.
+
 On freshwater, food dominates completely: beef burger is in a different league, plant burger is much lower but still far above most digital activities, and 1 litre of coffee is also substantial.
+
 The digital upload items are tiny; social feed scrolling is small in absolute terms but clearly larger than “simple upload/store” because continuous video delivery dominates.
+
 The high-effort flagship LLM session is no longer trivial: it lands in the same rough order of magnitude as a few hours of screen-based entertainment, while image generation stays very small and video generation jumps sharply.
 
 The BEV coming out higher than the gasoline trip on freshwater is not a mistake in this model; it follows directly from using average-grid water intensity for electricity versus published freshwater consumption per litre of gasoline production. That result is sensitive to geography and electricity mix, so I would treat it as medium confidence, not as universal truth.
 
-Source set used
-Your project scope file and its activity definitions / resolved assumptions.
-How Hungry is AI? for proprietary-model query energy, water intensity context, and Google-search comparison used in the LLM session estimates.
-IEA Energy and AI for baseline image-generation and short-video-generation electricity.
-The Hidden Cost of an Image for image-resolution scaling uncertainty.
-Europe Economics / UK report on data-centre and internet energy for device power and transmission energy intensity.
-Meta + ENGIE video value-chain memo for the qualitative result that mobile short-video use is dominated by network energy rather than handset energy.
-Data-centre storage energy paper for annual storage energy intensity.
-Netflix help / bitrate guidance for the 1080p movie streaming data assumption.
-EV Database for Hyundai Ioniq Electric real-world consumption.
-EU real-world fuel-consumption evidence, EIA fuel-energy conversion, and gasoline-water literature snippets for the gasoline-car estimate.
-Beyond Burger 2018 LCA for beef vs plant-patty cumulative energy demand.
-Beyond Burger 4.0 LCA for direct water-consumption comparison of patties.
-Bread LCA review / EU food-impact synthesis for bun energy.
-Coffee LCA / CED study for coffee upstream cumulative energy demand, with coffee-water values taken from the scope assumptions because blue-water reporting is inconsistent across coffee studies.
+## Source set used
+
+- Your project scope file and its activity definitions / resolved assumptions.
+- *How Hungry is AI?* for proprietary-model query energy, water intensity context, and Google-search comparison used in the LLM session estimates.
+- IEA *Energy and AI* for baseline image-generation and short-video-generation electricity.
+- *The Hidden Cost of an Image* for image-resolution scaling uncertainty.
+- Europe Economics / UK report on data-centre and internet energy for device power and transmission energy intensity.
+- Meta + ENGIE video value-chain memo for the qualitative result that mobile short-video use is dominated by network energy rather than handset energy.
+- Data-centre storage energy paper for annual storage energy intensity.
+- Netflix help / bitrate guidance for the 1080p movie streaming data assumption.
+- EV Database for Hyundai Ioniq Electric real-world consumption.
+- EU real-world fuel-consumption evidence, EIA fuel-energy conversion, and gasoline-water literature snippets for the gasoline-car estimate.
+- Beyond Burger 2018 LCA for beef vs plant-patty cumulative energy demand.
+- Beyond Burger 4.0 LCA for direct water-consumption comparison of patties.
+- Bread LCA review / EU food-impact synthesis for bun energy.
+- Coffee LCA / CED study for coffee upstream cumulative energy demand, with coffee-water values taken from the scope assumptions because blue-water reporting is inconsistent across coffee studies.
 
 The weakest parts are the upload/transcoding backend overheads, social-feed hidden platform overhead, and coffee / burger water-method harmonization. The notebook makes those assumptions explicit so you can tighten them later.
 
