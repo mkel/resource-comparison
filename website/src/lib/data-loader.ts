@@ -166,15 +166,25 @@ function validateAssumption(row: Record<string, unknown>, idx: number): Assumpti
 export async function loadAppData(): Promise<AppData> {
   logger.info('Loading app data...')
 
-  const [resultsCsv, activitiesCsv, sourcesCsv, assumptionsCsv, scopeDoc, reportDoc] =
-    await Promise.all([
-      fetchCsv('final_results.csv'),
-      fetchCsv('activities.csv'),
-      fetchCsv('source_data.csv'),
-      fetchCsv('assumptions.csv'),
-      fetchMarkdown('01_scope_and_assumptions.md'),
-      fetchMarkdown('report.md'),
-    ])
+  const [
+    resultsCsv,
+    activitiesCsv,
+    sourcesCsv,
+    assumptionsCsv,
+    scopeDoc,
+    reportDoc,
+    crossCheckAnalysisDoc,
+    crossCheckResponseDoc,
+  ] = await Promise.all([
+    fetchCsv('final_results.csv'),
+    fetchCsv('activities.csv'),
+    fetchCsv('source_data.csv'),
+    fetchCsv('assumptions.csv'),
+    fetchMarkdown('01_scope_and_assumptions.md'),
+    fetchMarkdown('report.md'),
+    fetchMarkdown('cross-check-analysis.md'),
+    fetchMarkdown('cross-check-response.md'),
+  ])
 
   const resultsRaw = parseCsv(resultsCsv, 'final_results.csv')
   const activitiesRaw = parseCsv(activitiesCsv, 'activities.csv')
@@ -204,5 +214,5 @@ export async function loadAppData(): Promise<AppData> {
     assumptions: assumptions.length,
   })
 
-  return { results, activities, sources, assumptions, scopeDoc, reportDoc }
+  return { results, activities, sources, assumptions, scopeDoc, reportDoc, crossCheckAnalysisDoc, crossCheckResponseDoc }
 }

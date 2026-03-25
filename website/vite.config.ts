@@ -14,6 +14,26 @@ export default defineConfig({
         { src: '../assumptions.csv', dest: 'data' },
         { src: '../doc/01_scope_and_assumptions.md', dest: 'data' },
         { src: '../report.md', dest: 'data' },
+        {
+          src: '../cross-check/check-with-ChatGPT-extended-thinking/cross-check-analysis.md',
+          dest: 'data',
+        },
+        {
+          src: '../cross-check/check-with-ChatGPT-extended-thinking/cross-check-response.md',
+          dest: 'data',
+        },
+        {
+          src: '../cross-check/check-with-ChatGPT-extended-thinking/*.png',
+          dest: 'data/cross-check',
+        },
+        {
+          src: '../cross-check/check-with-ChatGPT-extended-thinking/*.csv',
+          dest: 'data/cross-check',
+        },
+        {
+          src: '../cross-check/check-with-ChatGPT-extended-thinking/*.ipynb',
+          dest: 'data/cross-check',
+        },
       ],
     }),
   ],

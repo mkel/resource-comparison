@@ -71,6 +71,8 @@ export interface AppData {
   assumptions: Assumption[]
   scopeDoc: string
   reportDoc: string
+  crossCheckAnalysisDoc: string
+  crossCheckResponseDoc: string
 }
 
 export interface ChartDataPoint {

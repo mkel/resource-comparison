@@ -32,6 +32,8 @@ const MOCK_DATA = {
   assumptions: [],
   scopeDoc: '',
   reportDoc: '',
+  crossCheckAnalysisDoc: '',
+  crossCheckResponseDoc: '',
   activities: [
     {
       activity_id: 'llm_light',

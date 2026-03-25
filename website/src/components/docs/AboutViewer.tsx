@@ -3,12 +3,22 @@ import remarkGfm from 'remark-gfm'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAppStore } from '@/store/app-store'
 
-function MarkdownDoc({ content }: { content: string }) {
+function MarkdownDoc({ content, urlTransform }: { content: string; urlTransform?: (url: string) => string }) {
   return (
     <article className="prose prose-invert max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} urlTransform={urlTransform}>
+        {content}
+      </ReactMarkdown>
     </article>
   )
+}
+
+function crossCheckUrlTransform(url: string): string {
+  if (/^[\w-]+\.(png|jpg|jpeg|gif|svg|csv|ipynb)$/i.test(url)) {
+    const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
+    return `${base}data/cross-check/${url}`
+  }
+  return url
 }
 
 const OVERVIEW_CONTENT = `
@@ -50,6 +60,7 @@ export function AboutViewer() {
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="results">Results</TabsTrigger>
         <TabsTrigger value="specification">Specification</TabsTrigger>
+        <TabsTrigger value="cross-check">Cross-check</TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview">
@@ -62,6 +73,13 @@ export function AboutViewer() {
 
       <TabsContent value="specification">
         <MarkdownDoc content={data.scopeDoc} />
+      </TabsContent>
+
+      <TabsContent value="cross-check">
+        <MarkdownDoc content={data.crossCheckAnalysisDoc} />
+        <hr className="my-10 border-white/20" />
+        <h2 className="prose prose-invert mb-6 text-xl font-semibold text-white">Cross-check research</h2>
+        <MarkdownDoc content={data.crossCheckResponseDoc} urlTransform={crossCheckUrlTransform} />
       </TabsContent>
     </Tabs>
   )
