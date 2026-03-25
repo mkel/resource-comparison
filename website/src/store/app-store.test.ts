@@ -171,4 +171,58 @@ describe('useAppStore', () => {
     expect(useAppStore.getState().visibleActivityIds).toHaveLength(0)
     expect(useAppStore.getState().deselectedActivityIds.size).toBe(2)
   })
+
+  describe('applyUrlOverrides', () => {
+    beforeEach(() => {
+      useAppStore.setState({
+        data: MOCK_DATA,
+        selectedCategories: new Set(['llm_chat', 'transport']),
+        deselectedActivityIds: new Set(),
+        visibleActivityIds: ['llm_light', 'drive_car'],
+      })
+    })
+
+    it('applies metric override', () => {
+      useAppStore.getState().applyUrlOverrides({ metric: 'energy_wh' })
+      expect(useAppStore.getState().activeMetric).toBe('energy_wh')
+    })
+
+    it('applies view override', () => {
+      useAppStore.getState().applyUrlOverrides({ view: 'explorer' })
+      expect(useAppStore.getState().activeView).toBe('explorer')
+    })
+
+    it('applies logScale override', () => {
+      useAppStore.getState().applyUrlOverrides({ logScale: true })
+      expect(useAppStore.getState().logScale).toBe(true)
+    })
+
+    it('applies category filter — only specified categories remain selected', () => {
+      useAppStore.getState().applyUrlOverrides({ cats: ['llm_chat'] })
+      const cats = useAppStore.getState().selectedCategories
+      expect(cats.has('llm_chat')).toBe(true)
+      expect(cats.has('transport')).toBe(false)
+      expect(useAppStore.getState().visibleActivityIds).toEqual(['llm_light'])
+    })
+
+    it('ignores unknown categories in cats', () => {
+      useAppStore.getState().applyUrlOverrides({ cats: ['llm_chat', 'nonexistent'] })
+      const cats = useAppStore.getState().selectedCategories
+      expect(cats.has('llm_chat')).toBe(true)
+      expect(cats.has('nonexistent')).toBe(false)
+    })
+
+    it('applies hidden activity IDs', () => {
+      useAppStore.getState().applyUrlOverrides({ hidden: ['llm_light'] })
+      expect(useAppStore.getState().deselectedActivityIds.has('llm_light')).toBe(true)
+      expect(useAppStore.getState().visibleActivityIds).not.toContain('llm_light')
+    })
+
+    it('does nothing if data is not loaded', () => {
+      useAppStore.setState({ data: null })
+      const before = useAppStore.getState().activeMetric
+      useAppStore.getState().applyUrlOverrides({ metric: 'water_l' })
+      expect(useAppStore.getState().activeMetric).toBe(before)
+    })
+  })
 })

@@ -4,6 +4,7 @@ import { NavBar } from '@/components/layout/NavBar'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
+import { useUrlSync } from '@/hooks/useUrlSync'
 
 export default function App() {
   const loadData = useAppStore((s) => s.loadData)
@@ -13,6 +14,8 @@ export default function App() {
   useEffect(() => {
     loadData()
   }, [loadData])
+
+  useUrlSync()
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">

@@ -3,6 +3,14 @@ import type { AppData, Metric, ActivityCategory, ActiveView, LoadingState } from
 import { loadAppData } from '@/lib/data-loader'
 import { logger } from '@/lib/logger'
 
+interface UrlOverrides {
+  metric?: Metric
+  view?: ActiveView
+  logScale?: boolean
+  cats?: string[]
+  hidden?: string[]
+}
+
 interface AppState {
   data: AppData | null
   loadingState: LoadingState
@@ -20,6 +28,7 @@ interface AppState {
 
   // Actions
   loadData: () => Promise<void>
+  applyUrlOverrides: (overrides: UrlOverrides) => void
   setActiveMetric: (metric: Metric) => void
   toggleCategory: (category: ActivityCategory) => void
   toggleActivity: (activityId: string) => void
@@ -71,6 +80,28 @@ export const useAppStore = create<AppState>((set, get) => ({
       logger.error('Failed to load app data', err)
       set({ loadingState: 'error', loadError: message })
     }
+  },
+
+  applyUrlOverrides: (overrides) => {
+    const { data, deselectedActivityIds } = get()
+    if (!data) return
+    const allCategories = new Set(data.activities.map((a) => a.activity_category))
+
+    const selectedCategories = overrides.cats
+      ? new Set(overrides.cats.filter((c) => allCategories.has(c)) as ActivityCategory[])
+      : allCategories
+
+    const deselected = overrides.hidden ? new Set(overrides.hidden) : deselectedActivityIds
+
+    const updates: Partial<AppState> = {
+      selectedCategories,
+      deselectedActivityIds: deselected,
+      visibleActivityIds: computeVisibleIds(data, selectedCategories, deselected),
+    }
+    if (overrides.metric !== undefined) updates.activeMetric = overrides.metric
+    if (overrides.view !== undefined) updates.activeView = overrides.view
+    if (overrides.logScale !== undefined) updates.logScale = overrides.logScale
+    set(updates)
   },
 
   setActiveMetric: (metric) => set({ activeMetric: metric }),
