@@ -1,6 +1,7 @@
 # Plan: Reduce Uncertainty in Source Data and Assumptions
 
 **Created:** 2026-03-22
+**Status:** Carried out on 2026-03-22 with `scripts/update_uncertainty.py` and revised in later commits. The "current" ranges below are those from before the change; the values in use are in `assumptions.csv`, and some differ from the targets here. The collected data is in `data/reduce-uncertainty-data.md`.
 **Basis:** Analysis of all `uncertainty_impact = high` rows in `assumptions.csv`, cross-referenced against `final_results.csv` range ratios, plus data extracted from key papers (Jegham 2025, Hidden Cost of an Image 2025, SCARIF 2024, Meldrum 2013). Downloaded data stored in `data/downloads/`.
 
 ---

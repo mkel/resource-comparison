@@ -6,6 +6,7 @@ This document summarizes the cross-validation of the 14 activities in `final_res
 
 **Date:** 2026-03-23  
 **Branch:** data/cross-check  
+**Status:** Checked against the results of 2026-03-23. Several results have changed since then, most of all the two LLM sessions (now 14.2 and 220.2 Wh), so "our" values below are not the current ones. "VALIDATED" is the verdict of that check; problems found later are in issues [#7](https://github.com/mkel/resource-comparison/issues/7) to [#11](https://github.com/mkel/resource-comparison/issues/11).  
 **Method:** Literature comparison with peer-reviewed studies, government data, and industry reports
 
 ---

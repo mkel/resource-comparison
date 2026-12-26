@@ -254,8 +254,8 @@ consumers (all under 0.15 L).
    agricultural water dependency. Neither is "wrong" — they answer different questions.
 
 6. **Electric car energy differs** due to a convention choice (primary energy vs. delivered electricity). The primary
-   analysis converts to primary energy for cross-activity comparability; the cross-check reports wall energy. Users
-   should be aware of which convention is being used.
+   analysis reports primary energy for the cars and food only, and electricity as used for the digital activities; the
+   cross-check reports wall energy for the electric car. Users should be aware of which convention is being used.
 
 7. **LLM light model estimates differ** because the two analyses used different model-class proxies. This highlights
    that "lightweight LLM" is not a precise category — energy per query can vary 5-10x across models marketed as "

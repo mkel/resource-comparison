@@ -220,7 +220,7 @@ Activities 1 and 2 (LLM conversations, lightweight vs. flagship) hinge on energy
 - **Full name:** "How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference"
 - **Authors:** Jegham, I., Abdelatti, M., et al.
 - **Year:** 2025 (arXiv:2505.09598, submitted May 2025)
-- **What it provides:** Infrastructure-aware benchmarking of 30 commercial LLM models via API. Reports Wh per prompt for short and long queries. GPT-4.1 nano: ~0.42 Wh/short prompt; o3: ~33+ Wh/long prompt. Includes water and carbon equivalents. Cross-efficiency analysis using DEA.
+- **What it provides:** Infrastructure-aware benchmarking of 30 commercial LLM models via API. Reports Wh per prompt for short and long queries. GPT-4.1 nano: 0.207 Wh/short prompt; o3: 12.2 Wh/long prompt (v6, November 2025; v1 had higher values). Includes water and carbon equivalents. Cross-efficiency analysis using DEA.
 - **Locator:** https://arxiv.org/abs/2505.09598
 - **Quality tier:** `academic_paper`
 - **Why best:** Most current (2025) benchmarking of commercial models including both lightweight and frontier classes, directly mapping to Activities 1 and 2. Provides both energy and water per query. Covers models comparable to the activity definitions.
@@ -265,12 +265,12 @@ Activity 3 is generating one 2K image. Image generation via diffusion models is 
 #### F1. Luccioni et al. 2023 — Power Hungry Processing (same paper as E1)
 - **What it provides (image-specific):** Image generation energy: ~1.35 kWh/1,000 images (median); range 0.06–11.49 kWh/1,000 images across models. At 1,000 inferences, the least efficient model uses 11.49 kWh (~11.5 Wh/image = 522 smartphone charges/image). The most efficient text-to-image model: ~0.06 kWh/1,000 = 0.06 Wh/image.
 - **Quality tier:** `academic_paper`
-- **Notes:** Best available peer-reviewed source for image generation energy. Median ~1.35 Wh/image for SDXL-class models.
+- **Notes:** Best available peer-reviewed source for image generation energy. Median ~1.35 Wh/image over all tested image models.
 
 #### F2. "The Hidden Cost of an Image" 2025 — arxiv:2506.17016
 - **Full name:** "The Hidden Cost of an Image: Quantifying the Energy Consumption of AI Image Generation"
 - **Year:** 2025 (arXiv:2506.17016)
-- **What it provides:** Energy per image for Stable Diffusion, SDXL, FLUX.1, and other models at multiple resolutions. Resolution dependence: 0.051 Wh at 512×512 to 3.58 Wh at 1024×1024 per image for SD-family. SDXL: ~2.88 kWh/1,000 images without quantization; FLUX.1: ~1.50 kWh/1,000 images. Tests on specific GPU hardware.
+- **What it provides:** Energy per image for Stable Diffusion, SDXL, FLUX.1, and other models at multiple resolutions. Resolution dependence: 0.051 Wh at 512×512 to 3.58 Wh at 1024×1024 per image for SD-family. The values 2.88 (SDXL) and 1.50 (FLUX.1) in Table 2 are ratios of 1024×1024 to 512×512, not energies (see issue #7). Tests on specific GPU hardware.
 - **Locator:** https://arxiv.org/html/2506.17016v1
 - **Quality tier:** `academic_paper`
 - **Why best:** Most current (2025) direct measurement study with resolution-specific figures. Covers FLUX models which are most comparable to current Gemini/Imagen 3 class. Provides the 2K resolution range needed for Activity 3.
@@ -577,7 +577,7 @@ The analysis must include amortized training cost per query for LLM activities a
 | C. Network energy/GB | Aslan 2018 JIE; Malmodin & Lundén 2018 | academic_paper | 0.06 kWh/GB fixed (2015); 2.9 kWh/GB mobile 3G |
 | D. Device power | Carroll & Heiser 2010 USENIX; Greenspector 2023 | academic_paper + industry_report | mW by component; mWh/min by app |
 | E. LLM inference energy | Luccioni 2023 FAccT; Jegham 2025 arxiv; TokenPowerBench 2024 | academic_paper | 0.042 kWh/1k tokens; 0.39 J/token H100 |
-| F. Image gen energy | Luccioni 2023; Hidden Cost 2025 arxiv | academic_paper | 1.35 kWh/1k images (median SDXL); 2.88 kWh/1k at 1024px |
+| F. Image gen energy | Luccioni 2023; Hidden Cost 2025 arxiv | academic_paper | 1.35 kWh/1k images (median of all tested models); 2025 paper: energies per model only in charts (issue #7) |
 | G. Video gen energy | Open-Sora 2025; Factorial Funds 2024 | academic_paper + industry_report | ~12 min H100 per 1 min video; ~2 Wh/10s clip (lower bound) |
 | H. Social media DC overhead | IEA 2020; Masanet 2020 Science; IEA 2024 | official_doc + academic_paper | 0.055 kWh/GB streamed; PUE 1.1–1.4 |
 | I. Gasoline WTW | JRC WTW v5 2020; Argonne GREET 2023; Wu 2009 | official_doc + academic_paper | ~200–220 gCO2e/km WTW; 2.8–6.6 L water/L fuel |

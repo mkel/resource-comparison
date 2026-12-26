@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-23
 
-**Status:** Final — generated from `analysis.ipynb` outputs
+**Status:** Complete for all 14 activities, generated from `analysis.ipynb` outputs. A review on 26 December 2026 found calculation and source problems that are not yet corrected in these numbers: [#7](https://github.com/mkel/resource-comparison/issues/7), [#8](https://github.com/mkel/resource-comparison/issues/8), [#9](https://github.com/mkel/resource-comparison/issues/9), [#10](https://github.com/mkel/resource-comparison/issues/10) and [#11](https://github.com/mkel/resource-comparison/issues/11).
 
 **Data caveat:** Research and implementation were done by Claude Code. The data has not been independently verified by a human expert — take the numbers with a grain of salt. Contributions to data verification are welcome.
 
@@ -47,7 +47,7 @@ Four activities were revised from shorter/smaller baselines to session-scale def
 
 **LLM 1-hour sessions — non-linear.** A 60-message session involves growing context across turns. With KV-caching, only new tokens are prefilled per turn (keeping prefill cost roughly constant), but KV-cache memory bandwidth overhead grows with context depth, adding ~20–30% energy by end of session. Twelve web-search tool calls inject ~1,000 tokens each into context (vs 2 × 500 tokens in the old 10-message case), further expanding the context window. For flagship reasoning models, accumulated problem complexity at later turns may deepen reasoning chains non-linearly. The 1-hour estimate is therefore more than 6× (the naive proportional multiplier) a 10-message estimate. Method: for the light model, explicit per-turn energy × 30 turns × context-overhead factor + tool calls; for the flagship model, 10 short + 10 medium + 10 long prompts + tool calls.
 
-**Social feed 1-hour — approximately linear.** User behaviour assumptions (playback fraction, skipped-video rate) are approximately stationary over a 1-hour session; per-session fixed overhead (app startup, first fetch) is small (<5% of data volume). The result is **≈6× the 10-minute estimate**, consistent with near-linear scaling. Ad-tech overhead multiplier is the dominant uncertainty regardless of session length.
+**Social feed 1-hour — approximately linear.** User behaviour assumptions (playback fraction, skipped-video rate) are approximately stationary over a 1-hour session; per-session fixed overhead (app startup, first fetch) is small (<5% of data volume). The result is **≈6× the 10-minute estimate**, consistent with near-linear scaling. Network energy intensity is the largest uncertainty regardless of session length, followed by the ad-tech overhead multiplier.
 
 **10-image upload — approximately linear.** Each image is a separate, independently processed upload. No batch-processing economies of scale apply. A small shared session overhead (0.05 Wh) is modelled explicitly but is negligible at the 10-image scale (~3% of total). Result is **≈10× the single-image estimate**.
 

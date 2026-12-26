@@ -4,7 +4,7 @@ A reproducible comparative estimate of the resource footprint of everyday digita
 
 **The goal is relative weight, not precision.** How does an hour of LLM chat compare to watching a Netflix movie? To eating a hamburger? To driving 5 km? These estimates are intentionally rough; what matters is order-of-magnitude intuition.
 
-> **Data caveat:** Research and implementation were done by Claude Code. The data has not been independently verified by a human expert — take the numbers with a grain of salt. Contributions to data verification are welcome.
+> **Data caveat:** Research and implementation were done by Claude Code. The data has not been independently verified by a human expert — take the numbers with a grain of salt. Contributions to data verification are welcome. Known problems that are not yet corrected in the numbers: [#7](https://github.com/mkel/resource-comparison/issues/7) to [#11](https://github.com/mkel/resource-comparison/issues/11).
 
 ---
 
