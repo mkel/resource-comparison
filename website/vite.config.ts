@@ -39,7 +39,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   test: {
@@ -48,17 +48,24 @@ export default defineConfig({
     globals: true,
   },
   build: {
-    rollupOptions: {
+    // The default of Vite 5, so that the browsers that worked before still work (the default of Vite 8
+    // starts at Safari 16.4 and Chrome 111).
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-charts': ['recharts'],
-          'vendor-ui': [
-            '@radix-ui/react-accordion',
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-tabs',
-            '@radix-ui/react-switch',
-            '@radix-ui/react-tooltip',
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules\/(react|react-dom|scheduler)\//,
+              priority: 3,
+            },
+            { name: 'vendor-charts', test: /node_modules\/recharts\//, priority: 2 },
+            {
+              name: 'vendor-ui',
+              test: /node_modules\/@radix-ui\/react-(accordion|dialog|tabs|switch|tooltip)\//,
+              priority: 1,
+            },
           ],
         },
       },
