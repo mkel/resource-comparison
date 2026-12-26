@@ -426,9 +426,9 @@ Activity 8 is driving 5 km in a small gasoline car. This requires: real-world fu
 - **Why best:** The US government reference model for lifecycle transportation emissions. Includes water consumption per energy unit for gasoline production. Used by US EPA, DOE, and CARB. Integrates USGS refinery water data.
 - **Limitations:** US petroleum and grid context; not directly applicable to global average. Model requires download or web tool access; not all outputs are in published tables.
 
-#### I4. Gleick and Cooley 2009 — Water Consumption in Production of Ethanol and Petroleum Gasoline
+#### I4. Wu et al. 2009 — Water Consumption in Production of Ethanol and Petroleum Gasoline
 - **Full name:** "Water Consumption in the Production of Ethanol and Petroleum Gasoline"
-- **Authors:** Gleick, P.H., Cooley, H.S.
+- **Authors:** Wu, M., Mintz, M., Wang, M., Arora, S.
 - **Year:** 2009 (Environmental Management, Vol. 44, doi: 10.1007/s00267-009-9370-0; PubMed: 19774326)
 - **What it provides:** Water consumption per liter of gasoline produced: 2.8–6.6 L water/L gasoline for conventional US crude sources. Refining stage: 0.60–0.71 L water/L gasoline. Provides the breakdown needed for Activity 8 water footprint.
 - **Locator:** https://link.springer.com/article/10.1007/s00267-009-9370-0 ; PubMed: https://pubmed.ncbi.nlm.nih.gov/19774326/
@@ -443,14 +443,14 @@ Activity 8 is driving 5 km in a small gasoline car. This requires: real-world fu
 - **What it provides:** Refinery water consumption factors by crude type and refinery configuration. Provides the water-per-gallon-of-gasoline input for GREET water analysis.
 - **Locator:** https://greet.anl.gov/files/refineries-water-2016
 - **Quality tier:** `official_doc`
-- **Why best:** Directly feeds into GREET; provides updated refinery water factors. More current than Gleick 2009 for the refining stage.
+- **Why best:** Directly feeds into GREET; provides updated refinery water factors. More current than Wu 2009 for the refining stage.
 - **Limitations:** Refining stage only; excludes extraction and transportation water.
 
 ### Working values to extract
 - Real-world fuel consumption for small gasoline car (L/100km): assume 6.5–8.0 L/100km based on JRC WTW v5 reference vehicle
 - Tank-to-wheel CO2e (gCO2e/km): ~170–210 gCO2e/km for small car, from JRC WTW v5 and EPA
 - Well-to-tank upstream CO2e premium: ~15–20% addition above TTW, from JRC WTW v5
-- Water consumption per liter of gasoline: 2.8–6.6 L/L fuel — Gleick 2009
+- Water consumption per liter of gasoline: 2.8–6.6 L/L fuel — Wu 2009
 - Water per km driven (derived: L-water/L-fuel × L-fuel/km)
 
 ---
@@ -580,7 +580,7 @@ The analysis must include amortized training cost per query for LLM activities a
 | F. Image gen energy | Luccioni 2023; Hidden Cost 2025 arxiv | academic_paper | 1.35 kWh/1k images (median SDXL); 2.88 kWh/1k at 1024px |
 | G. Video gen energy | Open-Sora 2025; Factorial Funds 2024 | academic_paper + industry_report | ~12 min H100 per 1 min video; ~2 Wh/10s clip (lower bound) |
 | H. Social media DC overhead | IEA 2020; Masanet 2020 Science; IEA 2024 | official_doc + academic_paper | 0.055 kWh/GB streamed; PUE 1.1–1.4 |
-| I. Gasoline WTW | JRC WTW v5 2020; Argonne GREET 2023; Gleick 2009 | official_doc + academic_paper | ~200–220 gCO2e/km WTW; 2.8–6.6 L water/L fuel |
+| I. Gasoline WTW | JRC WTW v5 2020; Argonne GREET 2023; Wu 2009 | official_doc + academic_paper | ~200–220 gCO2e/km WTW; 2.8–6.6 L water/L fuel |
 | J. Embodied infra | SCARIF 2024; HPE/Dell PCF whitepapers | academic_paper + engineering_doc | 775–1200 kg CO2e/server; 3.4× GPU multiplier |
 | K. Training-share | Patterson 2021/2022; Strubell 2019 | academic_paper | GPT-3 training 1,287 MWh; 60% inference share |
 

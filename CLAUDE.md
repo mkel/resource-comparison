@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a reproducible research project estimating and comparing resource use (energy, CO2e, freshwater) of 12 defined activities — LLM conversations, image/video generation, social media use, gaming, streaming, driving, and physical-world comparators (hamburger, coffee). The goal is a fully traceable, uncertainty-quantified analysis with durable input files and a Jupyter notebook that generates all outputs programmatically.
+This is a reproducible research project estimating and comparing resource use (energy, CO2e, freshwater) of 14 defined activities — LLM conversations, image/video generation, social media use, gaming, streaming, driving, and physical-world comparators (hamburger, coffee). The goal is a fully traceable, uncertainty-quantified analysis with durable input files and a Jupyter notebook that generates all outputs programmatically.
 
 ## Core Deliverables
 
@@ -41,7 +41,7 @@ One report:
 
 ## Website
 
-A web frontend is planned. Specs are in `website/doc/` (architecture, requirements, tech stack). The site will visualize the final results from the notebook.
+The web frontend is in `website/`; its specs are in `website/doc/` (architecture, requirements, tech stack). It shows the final results from the notebook, the input files and `report.md`.
 
 ## Developer guidelines
 

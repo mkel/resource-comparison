@@ -57,16 +57,16 @@ explainable by different assumptions about network energy intensity, device powe
 
 **Moderate agreement (2-5x):** LLM light, electric car, and both hamburgers. The reasons differ by activity:
 
-- **LLM light (4.6x higher in cross-check):** The primary analysis uses Jegham 2025 v6 nano-class benchmarks (0.42 Wh
+- **LLM light (4.6x higher in cross-check):** The primary analysis uses Jegham 2025 v6 nano-class benchmarks (0.207 Wh
   per short prompt), resulting in low per-turn energy. The cross-check appears to have used higher per-query estimates,
-  possibly based on older or heavier-weight model proxies. The cross-check's 65.8 Wh falls within the primary analysis's
-  plausible range (8.6-44.8 Wh) only at the upper end, suggesting the cross-check used a somewhat heavier model as its "
+  possibly based on older or heavier-weight model proxies. The cross-check's 65.8 Wh is above the primary analysis's
+  range (8.6-44.8 Wh), suggesting the cross-check used a somewhat heavier model as its "
   lightweight" proxy.
 
 - **Electric car (2.3x higher in primary):** The primary analysis uses a grid primary energy factor of 2.3x to convert
   wall electricity to primary energy (accounting for generation losses in the fuel mix), yielding ~1,955 Wh. The
   cross-check reports 850 Wh, which is the wall electricity only (~0.85 kWh). This is a methodological difference: the
-  primary analysis reports primary energy for consistency across all activities, while the cross-check reports delivered
+  primary analysis reports primary energy for the cars and food (but electricity as used for the digital activities), while the cross-check reports delivered
   electrical energy. Both numbers are correct under their respective conventions.
 
 - **Hamburgers (2.4-2.5x higher in cross-check):** The cross-check used cumulative energy demand (CED) from the Beyond
@@ -134,8 +134,8 @@ blue-water-range values by different routes.
 
 For electricity-dependent digital activities, the cross-check consistently estimates 2-6x higher freshwater consumption
 than the primary analysis. This is driven by a different water intensity factor for electricity. The primary analysis
-uses a grid-weighted average of 2.26 L/kWh (central), derived from technology-specific Macknick 2012 consumption factors
-weighted by EIA generation mix. The cross-check appears to use a higher factor, possibly including cooling water
+uses a grid-weighted average of 1.26 L/kWh (central), derived from technology-specific Meldrum 2013 consumption factors
+weighted by EIA generation mix, without evaporation from hydropower reservoirs. The cross-check appears to use a higher factor, possibly including cooling water
 withdrawal rather than consumption only, or using a different grid mix assumption.
 
 The one exception is the electric car, where both analyses agree exactly at 1.07 L — suggesting the cross-check may have
@@ -220,10 +220,10 @@ consumers (all under 0.15 L).
 | **Session scaling**                 | Explicit per-turn model with context overhead | Scaled from per-query benchmarks      | Moderate — primary analysis is more granular |
 | **Electric car energy**             | Primary energy (wall × 2.3 grid factor)       | Wall electricity only                 | ~2.3x systematic difference                  |
 | **Water metric for food**           | Blue water only (spec requirement)            | Mixed (LCA water consumption metrics) | ~3x for beef; small for veggie               |
-| **Water intensity for electricity** | 2.26 L/kWh (Macknick 2012, grid-weighted)     | Higher factor (source unclear)        | 2-6x for digital activities                  |
-| **Gasoline water**                  | Gleick 2009 (higher refining estimate)        | Literature midpoint (lower)           | ~3x for gasoline car water                   |
+| **Water intensity for electricity** | 1.26 L/kWh (Meldrum 2013, grid-weighted)      | Higher factor (source unclear)        | 2-6x for digital activities                  |
+| **Gasoline water**                  | Wu 2009 (higher refining estimate)            | Literature midpoint (lower)           | ~3x for gasoline car water                   |
 | **Food energy**                     | CED from multiple LCA sources                 | CED from Beyond Burger LCA series     | ~2.5x for hamburgers                         |
-| **Network energy**                  | 0.015 kWh/GB (WiFi central)                   | UK gov / Europe Economics factors     | Small to moderate                            |
+| **Network energy**                  | 0.010 kWh/GB (WiFi central)                   | UK gov / Europe Economics factors     | Small to moderate                            |
 
 ---
 
@@ -235,8 +235,8 @@ consumers (all under 0.15 L).
    digital activities are comparatively small, and upload/storage activities are negligible. This ordering is not an
    artifact of any single source or methodology.
 
-2. **Relative magnitudes are consistent.** A beef hamburger is ~50-100x more carbon-intensive than a 1-hour light LLM
-   session in both analyses. A gasoline car trip uses orders of magnitude more energy than any single digital activity.
+2. **Relative magnitudes are consistent.** A beef hamburger uses ~50-100x more energy than a 1-hour light LLM
+   session in both analyses. A gasoline car trip uses ~6-8x more energy than the largest digital activity (PS5 gaming).
    These ratios hold regardless of the absolute values chosen.
 
 3. **The biggest uncertainties are in the same places.** Both analyses flag video generation, social feed ad-tech
