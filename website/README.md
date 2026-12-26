@@ -4,6 +4,8 @@ Interactive visualization of the environmental impact (CO₂e, energy, freshwate
 
 ## Prerequisites
 
+Node.js 22.22.2+, 24.15+ or 26+ (the build and test tools need it).
+
 The following CSV/markdown files must exist in the **project root** (one level above `website/`):
 
 - `final_results.csv`
