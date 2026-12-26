@@ -35,6 +35,18 @@ describe('parseUrlParams', () => {
     })
   })
 
+  it('keeps "no category selected" when a built URL is parsed again', () => {
+    const search = buildSearchString(
+      'co2e_g',
+      'chart',
+      false,
+      new Set(),
+      new Set(),
+      new Set(['llm_chat', 'transport'])
+    )
+    expect(parseUrlParams(search)).toEqual({ cats: [] })
+  })
+
   it('parses hidden param as array', () => {
     expect(parseUrlParams('?hidden=llm_light,drive_car')).toEqual({
       hidden: ['llm_light', 'drive_car'],

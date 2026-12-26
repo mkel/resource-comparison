@@ -61,7 +61,7 @@ export function AssumptionsTable({ assumptions, searchQuery }: AssumptionsTableP
     })
   }, [filtered, sort])
 
-  function SortIcon({ col }: { col: SortKey }) {
+  function sortIcon(col: SortKey) {
     if (sort.key !== col) return <ChevronUp className="h-3 w-3 opacity-30" />
     return sort.direction === 'asc' ? (
       <ChevronUp className="h-3 w-3" />
@@ -70,21 +70,26 @@ export function AssumptionsTable({ assumptions, searchQuery }: AssumptionsTableP
     )
   }
 
-  function Th({ col, label, className }: { col: SortKey; label: string; className?: string }) {
+  // Plain function, not a component: a component defined here would remount on every
+  // render and drop the keyboard focus from the button that was just pressed
+  function sortableHeader(col: SortKey, label: string, className: string) {
     return (
       <th
         scope="col"
         className={cn(
-          'cursor-pointer select-none px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground',
+          'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground',
           className
         )}
-        onClick={() => toggleSort(col)}
         aria-sort={sort.key === col ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}
       >
-        <span className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => toggleSort(col)}
+          className="flex w-full select-none items-center gap-1 text-left uppercase tracking-wider hover:text-foreground"
+        >
           {label}
-          <SortIcon col={col} />
-        </span>
+          {sortIcon(col)}
+        </button>
       </th>
     )
   }
@@ -164,16 +169,16 @@ export function AssumptionsTable({ assumptions, searchQuery }: AssumptionsTableP
         <table className="w-full table-fixed text-sm">
           <thead className="bg-muted/50">
             <tr>
-              <Th col="assumption_id" label="ID" className="w-[11%]" />
-              <Th col="activity_id" label="Activity" className="w-[13%]" />
-              <Th col="assumption_name" label="Name" className="w-[18%]" />
+              {sortableHeader('assumption_id', 'ID', 'w-[11%]')}
+              {sortableHeader('activity_id', 'Activity', 'w-[13%]')}
+              {sortableHeader('assumption_name', 'Name', 'w-[18%]')}
               <th
                 scope="col"
                 className="w-[13%] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Value
               </th>
-              <Th col="uncertainty_impact" label="Uncertainty Impact" className="w-[10%]" />
+              {sortableHeader('uncertainty_impact', 'Uncertainty Impact', 'w-[10%]')}
               <th
                 scope="col"
                 className="w-[35%] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"

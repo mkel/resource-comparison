@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 const TIER_CONFIG: Record<string, { label: string; className: string }> = {
   official_doc: { label: 'Official doc', className: 'bg-blue-100 text-blue-800 border-blue-200' },
-  academic: { label: 'Academic', className: 'bg-purple-100 text-purple-800 border-purple-200' },
+  academic_paper: { label: 'Academic', className: 'bg-purple-100 text-purple-800 border-purple-200' },
   industry_report: {
     label: 'Industry report',
     className: 'bg-indigo-100 text-indigo-800 border-indigo-200',
@@ -13,7 +13,14 @@ const TIER_CONFIG: Record<string, { label: string; className: string }> = {
     label: 'Sustainability report',
     className: 'bg-green-100 text-green-800 border-green-200',
   },
-  secondary: { label: 'Secondary', className: 'bg-gray-100 text-gray-800 border-gray-200' },
+  engineering_doc: {
+    label: 'Engineering doc',
+    className: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+  },
+  secondary_commentary: {
+    label: 'Secondary',
+    className: 'bg-gray-100 text-gray-800 border-gray-200',
+  },
 }
 
 interface SourceCardProps {

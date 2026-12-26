@@ -29,7 +29,7 @@ export function CategoryFilter() {
               className={cn(
                 'flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                 active
-                  ? 'border-transparent text-white'
+                  ? 'border-transparent text-slate-950'
                   : 'border-border bg-background text-muted-foreground hover:bg-muted'
               )}
               style={active ? { backgroundColor: color } : undefined}

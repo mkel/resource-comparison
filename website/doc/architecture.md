@@ -6,7 +6,7 @@ The Resource Comparison Website is a single-page application (SPA) that visualiz
 ```mermaid
 graph TD
     A[Static CSV Files] --> B(Data Loader - PapaParse)
-    B --> D(State Management - React Context/Zustand)
+    B --> D(State Management - Zustand)
     D --> E(UI Layer - React)
     E --> F(Visualizer - Recharts)
     E --> G(Data Explorer - Tables/Modals)
@@ -25,7 +25,7 @@ graph TD
 - All mathematical formulas and logic are implemented in the Jupyter notebook (`analysis.ipynb`).
 - The website displays the pre-computed results directly from `final_results.csv`.
 
-### 2.3 State Management (`src/state/`)
+### 2.3 State Management (`src/store/`)
 - Manages user interactions:
   - `activeMetric`: 'co2e' | 'energy' | 'water'
   - `visibleActivities`: Array of activity IDs
@@ -35,7 +35,7 @@ graph TD
 
 ### 2.4 UI Components (`src/components/`)
 - **Dashboard**: Main layout containing the chart and filters.
-- **ChartContainer**: Wrapper for the Plotly.js chart with custom controls for zoom/autoscale.
+- **ChartContainer**: Recharts bar chart with uncertainty ranges and a linear/log switch.
 - **Sidebar/Filters**: Category-based activity selection and metric toggles.
 - **ActivityDetails**: Component to display background assumptions and source citations for a specific data point.
 - **AssumptionList**: A searchable, beautiful table for all `assumptions.csv` entries.

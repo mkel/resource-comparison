@@ -26,6 +26,13 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     'react/prop-types': 'off',
   },
+  overrides: [
+    {
+      // shadcn/ui files export their style variants next to the component
+      files: ['src/components/ui/**'],
+      rules: { 'react-refresh/only-export-components': 'off' },
+    },
+  ],
   settings: {
     react: {
       version: 'detect',

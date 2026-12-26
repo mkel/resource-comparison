@@ -31,8 +31,9 @@ export function parseUrlParams(search: string): UrlOverrides {
     overrides.logScale = params.get('log') === '1'
   }
 
+  // An empty `cats` is meaningful: the visitor switched every category off
   const cats = params.get('cats')
-  if (cats) {
+  if (cats !== null) {
     overrides.cats = cats.split(',').filter(Boolean)
   }
 

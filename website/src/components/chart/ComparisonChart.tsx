@@ -79,9 +79,10 @@ interface YAxisTickProps {
   payload?: { value: string }
   onExpand?: (info: ExpandInfo) => void
   onCollapse?: () => void
+  onSelect?: (label: string) => void
 }
 
-function YAxisTick({ x = 0, y = 0, payload, onExpand, onCollapse }: YAxisTickProps) {
+function YAxisTick({ x = 0, y = 0, payload, onExpand, onCollapse, onSelect }: YAxisTickProps) {
   const textRef = useRef<SVGTextElement>(null)
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const label = payload?.value ?? ''
@@ -107,6 +108,13 @@ function YAxisTick({ x = 0, y = 0, payload, onExpand, onCollapse }: YAxisTickPro
     onCollapse?.()
   }
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onSelect?.(label)
+    }
+  }
+
   return (
     <g>
       <text
@@ -116,7 +124,12 @@ function YAxisTick({ x = 0, y = 0, payload, onExpand, onCollapse }: YAxisTickPro
         fontSize={9}
         fill="currentColor"
         className="fill-muted-foreground"
-        style={{ cursor: 'default', userSelect: 'none' }}
+        style={{ cursor: 'pointer', userSelect: 'none' }}
+        role="button"
+        tabIndex={0}
+        aria-label={`Show details: ${label}`}
+        onClick={() => onSelect?.(label)}
+        onKeyDown={handleKeyDown}
         onMouseEnter={fireExpand}
         onMouseLeave={() => onCollapse?.()}
         onTouchStart={handleTouchStart}
@@ -193,6 +206,10 @@ export function ComparisonChart({ data }: ComparisonChartProps) {
               <YAxisTick
                 onExpand={(info) => setExpandedTick(info)}
                 onCollapse={() => setExpandedTick(null)}
+                onSelect={(label) => {
+                  const point = data.find((d) => d.label === label)
+                  if (point) setSelectedActivity(point.activity_id)
+                }}
               />
             }
             tickLine={false}

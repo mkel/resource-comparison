@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SourceDataTable } from './SourceDataTable'
 import { AssumptionsTable } from './AssumptionsTable'
@@ -126,9 +126,20 @@ describe('AssumptionsTable', () => {
     render(<AssumptionsTable assumptions={ASSUMPTIONS} searchQuery="" />)
     // Target the column header specifically (not the <option> in the mobile sort select)
     const impactHeader = screen.getByRole('columnheader', { name: /Impact/i })
-    await user.click(impactHeader)
-    // Both rows should still be visible after sort
-    expect(screen.getAllByText('AS_001').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('AS_002').length).toBeGreaterThan(0)
+    const sortButton = within(impactHeader).getByRole('button')
+    const rowIds = () =>
+      within(screen.getByRole('table'))
+        .getAllByText(/^AS_00\d$/)
+        .map((cell) => cell.textContent)
+
+    await user.click(sortButton)
+    expect(impactHeader).toHaveAttribute('aria-sort', 'ascending')
+    expect(rowIds()).toEqual(['AS_002', 'AS_001'])
+
+    // The button keeps the focus, so the keyboard can reverse the order
+    expect(sortButton).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(impactHeader).toHaveAttribute('aria-sort', 'descending')
+    expect(rowIds()).toEqual(['AS_001', 'AS_002'])
   })
 })

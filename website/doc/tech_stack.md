@@ -13,13 +13,13 @@
 - **Icons**: **Lucide React**
 
 ## 3. Data Visualization
-- **Charting Library**: **Plotly.js** (via `react-plotly.js`) or **D3.js** (for custom visualization logic).
-  - **Reasoning**: Plotly.js offers built-in zoom/pan, legend filtering, and complex chart types (bar charts with error bars, box plots) that are well-suited for displaying ranges and central estimates.
+- **Charting Library**: **Recharts**
+  - **Reasoning**: React components for bar charts with error bars, which show the central estimate and its range.
 
 ## 4. Data Processing
 - **CSV Parsing**: **PapaParse**
   - **Reasoning**: Robust, fast CSV parser for the browser.
-- **State Management**: **React Context API** or **Zustand**
+- **State Management**: **Zustand**
   - **Reasoning**: To manage global state for filtered activities, selected metrics, and current autoscaling status.
 - **Calculation Engine**: None required in-browser. All calculations are performed in the Jupyter notebook (`analysis.ipynb`) and results are loaded from `final_results.csv`.
 

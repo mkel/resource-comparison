@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useAppStore } from '@/store/app-store'
 import {
   Sheet,
@@ -16,6 +17,8 @@ export function ActivityDetailPanel() {
   const setSelectedActivity = useAppStore((s) => s.setSelectedActivity)
   const data = useAppStore((s) => s.data)
   const activeMetric = useAppStore((s) => s.activeMetric)
+
+  const openedFromRef = useRef<Element | null>(null)
 
   if (!selectedActivityId || !data) return null
 
@@ -50,7 +53,19 @@ export function ActivityDetailPanel() {
 
   return (
     <Sheet open={!!selectedActivityId} onOpenChange={(open) => !open && setSelectedActivity(null)}>
-      <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
+      <SheetContent
+        side="right"
+        className="w-full sm:max-w-lg overflow-y-auto"
+        // The chart opens this panel, not a SheetTrigger, so give the focus back here
+        onOpenAutoFocus={() => {
+          openedFromRef.current = document.activeElement
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          const opener = openedFromRef.current
+          if (opener instanceof HTMLElement || opener instanceof SVGElement) opener.focus()
+        }}
+      >
         <SheetHeader>
           <SheetTitle>{activity.activity_label}</SheetTitle>
           <SheetDescription>{activity.functional_unit}</SheetDescription>

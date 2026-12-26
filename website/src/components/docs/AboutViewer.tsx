@@ -40,7 +40,7 @@ All results carry low/central/high ranges and confidence levels. Where data is s
 
 ## What the results show
 
-The activities span many orders of magnitude of resource use. Food and physical transport dominate all digital activities by large margins. Among digital activities, the range is also wide: uploading a photo costs a tiny fraction of what a flagship AI reasoning session uses, which in turn can rival a gaming or streaming session in CO₂e footprint.
+The activities span many orders of magnitude of resource use. Per instance, the food items and car trips have larger footprints than any of the digital activities, from about twice as large to thousands of times as large (central estimates). Among digital activities, the range is also wide: uploading a photo costs a tiny fraction of what a flagship AI reasoning session uses, which in turn can rival a gaming or streaming session in CO₂e footprint.
 
 Uncertainty is real and explicit — some activities are well-characterised, others are poorly constrained by available public data.
 

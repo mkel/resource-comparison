@@ -67,7 +67,7 @@ export function SourceDataTable({ sources, searchQuery }: SourceDataTableProps) 
     })
   }, [filtered, sort])
 
-  function SortIcon({ col }: { col: SortKey }) {
+  function sortIcon(col: SortKey) {
     if (sort.key !== col) return <ChevronUp className="h-3 w-3 opacity-30" />
     return sort.direction === 'asc' ? (
       <ChevronUp className="h-3 w-3" />
@@ -76,21 +76,26 @@ export function SourceDataTable({ sources, searchQuery }: SourceDataTableProps) 
     )
   }
 
-  function Th({ col, label, className }: { col: SortKey; label: string; className?: string }) {
+  // Plain function, not a component: a component defined here would remount on every
+  // render and drop the keyboard focus from the button that was just pressed
+  function sortableHeader(col: SortKey, label: string, className: string) {
     return (
       <th
         scope="col"
         className={cn(
-          'cursor-pointer select-none px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground',
+          'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground',
           className
         )}
-        onClick={() => toggleSort(col)}
         aria-sort={sort.key === col ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}
       >
-        <span className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => toggleSort(col)}
+          className="flex w-full select-none items-center gap-1 text-left uppercase tracking-wider hover:text-foreground"
+        >
           {label}
-          <SortIcon col={col} />
-        </span>
+          {sortIcon(col)}
+        </button>
       </th>
     )
   }
@@ -190,18 +195,18 @@ export function SourceDataTable({ sources, searchQuery }: SourceDataTableProps) 
         <table className="w-full table-fixed text-sm">
           <thead className="bg-muted/50">
             <tr>
-              <Th col="source_value_id" label="ID" className="w-[9%]" />
-              <Th col="activity_id" label="Activity" className="w-[11%]" />
-              <Th col="parameter_name" label="Parameter" className="w-[16%]" />
+              {sortableHeader('source_value_id', 'ID', 'w-[9%]')}
+              {sortableHeader('activity_id', 'Activity', 'w-[11%]')}
+              {sortableHeader('parameter_name', 'Parameter', 'w-[16%]')}
               <th
                 scope="col"
                 className="w-[13%] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Value
               </th>
-              <Th col="source_title" label="Source" className="w-[30%]" />
-              <Th col="source_year" label="Year" className="w-[7%]" />
-              <Th col="quality_tier" label="Tier" className="w-[8%]" />
+              {sortableHeader('source_title', 'Source', 'w-[30%]')}
+              {sortableHeader('source_year', 'Year', 'w-[7%]')}
+              {sortableHeader('quality_tier', 'Tier', 'w-[8%]')}
               <th
                 scope="col"
                 className="w-[6%] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
