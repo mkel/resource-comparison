@@ -10,8 +10,11 @@ import { ComparisonChart } from './ComparisonChart'
 // jsdom has no layout: give the chart a fixed size instead of a measured one
 vi.mock('recharts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('recharts')>()),
-  ResponsiveContainer: ({ children }: { children: ReactElement }) =>
-    cloneElement(children, { width: 600, height: 400 }),
+  ResponsiveContainer: ({
+    children,
+  }: {
+    children: ReactElement<{ width?: number; height?: number }>
+  }) => cloneElement(children, { width: 600, height: 400 }),
 }))
 
 function point(id: string, label: string, central: number): ChartDataPoint {
