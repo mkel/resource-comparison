@@ -1,8 +1,8 @@
 # Tech Stack Specification: Resource Comparison Website
 
 ## 1. Core Framework & Language
-- **Language**: TypeScript (v5+)
-- **Framework**: **React (v18+)**
+- **Language**: TypeScript (v6)
+- **Framework**: **React (v19)**
   - **Reasoning**: Large ecosystem for UI components, state management, and data visualization.
 
 ## 2. UI Components & Styling

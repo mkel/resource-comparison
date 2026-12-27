@@ -4,7 +4,7 @@ Interactive visualization of the environmental impact (CO₂e, energy, freshwate
 
 ## Prerequisites
 
-Node.js 22.22.2+, 24.15+ or 26+ (the build and test tools need it).
+Node.js 26 (recommended). 24.15+ and 22.22.2+ also work; older versions do not run the build and test tools.
 
 The following CSV/markdown files must exist in the **project root** (one level above `website/`):
 
@@ -50,4 +50,4 @@ npm test
 
 ## Tech stack
 
-React 18 + TypeScript 5 + Vite + Tailwind CSS + Shadcn/ui + Recharts + PapaParse + Zustand
+React 19 + TypeScript 6 + Vite + Tailwind CSS + Shadcn/ui + Recharts + PapaParse + Zustand
